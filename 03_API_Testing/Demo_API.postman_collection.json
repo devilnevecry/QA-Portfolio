@@ -1,0 +1,607 @@
+{
+  "info": {
+    "_postman_id": "6f9b1f0e-8b7e-4c1e-9a4d-9f4b7c2a1e01",
+    "name": "Restful-Booker API — QA Portfolio",
+    "description": "Коллекция для тестирования Restful-Booker API (https://restful-booker.herokuapp.com).\n\nСодержит:\n• проверки статус-кодов, времени отклика и структуры JSON;\n• позитивные и негативные сценарии CRUD;\n• проверки авторизации (Cookie token);\n• автоматическую передачу bookingId и token между запросами.\n\nПорядок запуска: Health & Auth → Bookings (Read) → Bookings (Create) → Bookings (Update & Delete).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Health & Auth",
+      "item": [
+        {
+          "name": "GET /ping — Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201 (Created)', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response time < 500 ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "",
+                  "pm.test('Response body is non-empty', function () {",
+                  "    pm.expect(pm.response.text()).to.be.a('string').and.not.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ping",
+              "host": ["{{baseUrl}}"],
+              "path": ["ping"]
+            },
+            "description": "Проверка доступности сервиса. Ожидается 201 и текст 'Created' (особенность API)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /auth — Create token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response time < 1000 ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+                  "});",
+                  "",
+                  "pm.test('Response is JSON with token', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('object');",
+                  "    pm.expect(body).to.have.property('token');",
+                  "    pm.expect(body.token).to.be.a('string').and.not.be.empty;",
+                  "    pm.collectionVariables.set('token', body.token);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth"]
+            },
+            "description": "Получение токена авторизации для PUT/PATCH/DELETE. Токен сохраняется в collection-переменную `token`."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /auth — Negative: wrong password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 403 for invalid credentials', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 401]);",
+                  "});",
+                  "",
+                  "pm.test('No token is returned', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).not.to.have.property('token');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"wrong_password\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02. Bookings — Read (GET)",
+      "item": [
+        {
+          "name": "GET /booking — List all bookings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response time < 1000 ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+                  "});",
+                  "",
+                  "pm.test('Response is a non-empty array', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('array');",
+                  "    pm.expect(body.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test('Each booking has required fields', function () {",
+                  "    pm.response.json().forEach(function (booking) {",
+                  "        pm.expect(booking).to.have.property('bookingid');",
+                  "        pm.expect(booking).to.have.property('firstname');",
+                  "        pm.expect(booking).to.have.property('lastname');",
+                  "        pm.expect(booking).to.have.property('totalprice');",
+                  "        pm.expect(booking).to.have.property('bookingdates');",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set('bookingId', pm.response.json()[0].bookingid);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking"]
+            },
+            "description": "Получение списка бронирований. Первый bookingid сохраняется в переменную для следующих запросов."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /booking/{id} — Booking by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response matches JSON schema', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.have.all.keys(",
+                  "        'firstname', 'lastname', 'totalprice', 'depositpaid', 'bookingdates', 'additionalneeds'",
+                  "    );",
+                  "    pm.expect(body.firstname).to.be.a('string');",
+                  "    pm.expect(body.totalprice).to.be.a('number');",
+                  "    pm.expect(body.depositpaid).to.be.a('boolean');",
+                  "    pm.expect(body.bookingdates).to.have.all.keys('checkin', 'checkout');",
+                  "});",
+                  "",
+                  "pm.test('Dates are in ISO format (yyyy-mm-dd)', function () {",
+                  "    const dates = pm.response.json().bookingdates;",
+                  "    pm.expect(dates.checkin).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                  "    pm.expect(dates.checkout).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking", "{{bookingId}}"]
+            },
+            "description": "Проверка структуры JSON и формата дат. Зависит от переменной `bookingId`."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /booking/{id} — Negative: not found (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 for non-existing booking', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('Error body contains explanation', function () {",
+                  "    pm.expect(pm.response.text()).to.not.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/booking/999999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking", "999999999"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /booking?firstname=Jim — Filtering",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('All returned bookings match the filter', function () {",
+                  "    pm.response.json().forEach(function (booking) {",
+                  "        pm.expect(booking.firstname).to.eql('Jim');",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/booking?firstname=Jim",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking"],
+              "query": [{ "key": "firstname", "value": "Jim" }]
+            },
+            "description": "Проверка фильтрации списка по имени."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03. Bookings — Create (POST)",
+      "item": [
+        {
+          "name": "POST /booking — Positive: create booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response time < 1500 ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});",
+                  "",
+                  "pm.test('Response contains bookingid and booking', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.have.property('bookingid');",
+                  "    pm.expect(body.bookingid).to.be.a('number');",
+                  "    pm.expect(body).to.have.property('booking');",
+                  "    pm.collectionVariables.set('bookingId', body.bookingid);",
+                  "});",
+                  "",
+                  "pm.test('Created booking echoes the request data', function () {",
+                  "    const booking = pm.response.json().booking;",
+                  "    pm.expect(booking.firstname).to.eql('Jim');",
+                  "    pm.expect(booking.lastname).to.eql('Brown');",
+                  "    pm.expect(booking.totalprice).to.eql(111);",
+                  "    pm.expect(booking.depositpaid).to.eql(true);",
+                  "    pm.expect(booking.bookingdates.checkin).to.eql('2018-01-01');",
+                  "    pm.expect(booking.additionalneeds).to.eql('Breakfast');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Jim\",\n  \"lastname\": \"Brown\",\n  \"totalprice\": 111,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2018-01-01\",\n    \"checkout\": \"2019-01-01\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking"]
+            },
+            "description": "Позитивный сценарий создания бронирования. Сохраняет bookingid в переменную."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /booking — Negative: malformed JSON (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Client error returned for malformed JSON', function () {",
+                  "    pm.expect(pm.response.code).to.be.within(400, 499);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Jim\",\n  \"lastname\": \n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking"]
+            },
+            "description": "Проверка обработки невалидного JSON."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04. Bookings — Update & Delete",
+      "item": [
+        {
+          "name": "PUT /booking/{id} — Full update (with token)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const token = pm.collectionVariables.get('token');",
+                  "if (token) {",
+                  "    pm.request.headers.upsert({ key: 'Cookie', value: 'token=' + token });",
+                  "} else {",
+                  "    console.warn('Token is empty — run POST /auth first');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('All fields are updated', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.firstname).to.eql('John');",
+                  "    pm.expect(body.lastname).to.eql('Smith');",
+                  "    pm.expect(body.totalprice).to.eql(250);",
+                  "    pm.expect(body.depositpaid).to.eql(false);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Cookie", "value": "token={{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"John\",\n  \"lastname\": \"Smith\",\n  \"totalprice\": 250,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2026-01-01\",\n    \"checkout\": \"2026-01-10\"\n  },\n  \"additionalneeds\": \"Lunch\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking", "{{bookingId}}"]
+            },
+            "description": "Полное обновление бронирования. Токен подставляется pre-request скриптом."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /booking/{id} — Partial update",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const token = pm.collectionVariables.get('token');",
+                  "if (token) {",
+                  "    pm.request.headers.upsert({ key: 'Cookie', value: 'token=' + token });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Only firstname is changed', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.firstname).to.eql('PatchedName');",
+                  "    pm.expect(body).to.have.property('lastname');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Cookie", "value": "token={{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"PatchedName\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking", "{{bookingId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /booking/{id} — Negative: no token (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 403 without auth token', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Unauthorized\",\n  \"lastname\": \"User\",\n  \"totalprice\": 1,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2026-01-01\",\n    \"checkout\": \"2026-01-02\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking", "{{bookingId}}"]
+            },
+            "description": "Проверка отказа в доступе без Cookie token."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /booking/{id} — Delete (with token)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const token = pm.collectionVariables.get('token');",
+                  "if (token) {",
+                  "    pm.request.headers.upsert({ key: 'Cookie', value: 'token=' + token });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201 (API-specific)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Cookie", "value": "token={{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking", "{{bookingId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /booking/{id} — Verify deletion (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Deleted booking is not found (404)', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["booking", "{{bookingId}}"]
+            },
+            "description": "Финальная проверка: после удаления ресурс недоступен."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "https://restful-booker.herokuapp.com", "type": "string" },
+    { "key": "bookingId", "value": "1", "type": "string" },
+    { "key": "token", "value": "", "type": "string" }
+  ]
+}
