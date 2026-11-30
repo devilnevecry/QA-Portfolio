@@ -1,0 +1,163 @@
+{
+  "seed": 42,
+  "generated_at": "2026-11-30",
+  "profiles": [
+    {
+      "id": "iphone-12",
+      "name": "iPhone 12",
+      "os": "iOS 17.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "touch": true,
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "landscape": {
+        "width": 844,
+        "height": 390
+      },
+      "min_touch_target_px": 44
+    },
+    {
+      "id": "iphone-se",
+      "name": "iPhone SE",
+      "os": "iOS 16.6",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "touch": true,
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1",
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "landscape": {
+        "width": 667,
+        "height": 375
+      },
+      "min_touch_target_px": 44
+    },
+    {
+      "id": "pixel-7",
+      "name": "Pixel 7",
+      "os": "Android 14",
+      "width": 412,
+      "height": 915,
+      "dpr": 2.625,
+      "touch": true,
+      "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "landscape": {
+        "width": 915,
+        "height": 412
+      },
+      "min_touch_target_px": 44
+    },
+    {
+      "id": "galaxy-s21",
+      "name": "Galaxy S21",
+      "os": "Android 13",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "touch": true,
+      "ua": "Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "landscape": {
+        "width": 800,
+        "height": 360
+      },
+      "min_touch_target_px": 44
+    },
+    {
+      "id": "ipad-mini",
+      "name": "iPad mini",
+      "os": "iPadOS 17.4",
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "touch": true,
+      "ua": "Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "landscape": {
+        "width": 1024,
+        "height": 768
+      },
+      "min_touch_target_px": 44
+    }
+  ],
+  "networks": [
+    {
+      "name": "2G edge",
+      "latency_ms": 400,
+      "download_kbps": 80,
+      "upload_kbps": 40
+    },
+    {
+      "name": "3G fast",
+      "latency_ms": 150,
+      "download_kbps": 1600,
+      "upload_kbps": 750
+    },
+    {
+      "name": "4G LTE",
+      "latency_ms": 50,
+      "download_kbps": 9000,
+      "upload_kbps": 3000
+    },
+    {
+      "name": "Wi-Fi",
+      "latency_ms": 20,
+      "download_kbps": 20000,
+      "upload_kbps": 10000
+    },
+    {
+      "name": "offline",
+      "latency_ms": 0,
+      "download_kbps": 0,
+      "upload_kbps": 0
+    }
+  ],
+  "locales": [
+    "en-US",
+    "ru-RU",
+    "de-DE",
+    "fr-FR"
+  ],
+  "phones": [
+    "+79786579303",
+    "+79219540831",
+    "+79126855092",
+    "+79896233790",
+    "+79395310485",
+    "+79362950628",
+    "+79339670711",
+    "+79249827706",
+    "+79890779946",
+    "+79210053353",
+    "+79826600539",
+    "+79895285932"
+  ],
+  "postal_codes": [
+    "671858",
+    "191161",
+    "719176",
+    "542417",
+    "133326",
+    "131244",
+    "198246",
+    "329258"
+  ]
+}

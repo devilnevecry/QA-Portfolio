@@ -246,34 +246,33 @@
 
 ---
 
-## BUG-007 | [Major / Medium] Перекрытие элементов на мобильном вьюпорте 390×844
+## BUG-007 | [Major / Medium] Подозрение на перекрытие на мобильном — Closed, Not a Bug
 
 | Поле | Значение |
 | :--- | :--- |
 | **Key** | BUG-007 |
-| **Summary** | "Add to cart" button overlaps product name on mobile 390px |
+| **Summary** | Suspected overlap of "Add to cart" and product name — not reproduced |
 | **Issue Type** | Bug |
-| **Status** | Open |
+| **Status** | Closed |
+| **Resolution** | Not a Bug |
 | **Severity** | Major |
 | **Priority** | Medium |
 | **Component** | UI / Responsive |
-| **Labels** | `responsive`, `ui`, `mobile` |
-| **Environment** | iPhone 12/13 emulation (390×844), Chrome DevTools; Android 14 / Chrome 120 |
-| **Steps to Reproduce:** | |
-| 1. Открыть приложение на вьюпорте 390×844. | |
-| 2. Авторизоваться `standard_user / secret_sauce`. | |
-| 3. Прокрутить каталог до карточки «Sauce Labs Bolt T-Shirt». | |
+| **Labels** | `responsive`, `mobile`, `false-positive` |
+| **Environment** | Playwright emulation: iPhone 12 (390×844), iPhone SE, Pixel 7, Galaxy S21 |
 
-**Expected Result:**
-- Название товара и кнопка не перекрываются, текст полностью читается, кнопка кликабельна.
+**Шаги проверки:**
+1. Запустить `12_Mobile_Testing/test_mobile.py::test_product_name_and_button_do_not_overlap`.
+2. Замерить bounding box названия товара и кнопки на 4 профилях.
 
-**Actual Result:**
-- Кнопка «Add to cart» наезжает на название товара; часть текста недоступна для прочтения.
-- В горизонтальном скролле нет необходимости, но клик по тексту иногда попадает по кнопке.
+**Ожидалось:** кнопка перекрывает название на 390 px.
 
-**Workaround:** Увеличить вьюпорт до ≥ 430 px или использовать desktop-версию.
+**Фактически:** вертикальное пересечение отрицательное на всех профилях
+(−167 px для iPhone 12/Pixel 7, −187 px для iPhone SE/Galaxy S21). Кнопка расположена
+ниже названия, текст читается полностью, горизонтального скролла нет.
 
-**Связанные тест-кейсы:** TC-14.
+**Вывод:** дефект закрыт как **Not a Bug**. Настоящая мобильная проблема — размеры тач-целей,
+она описана отдельно в **BUG-010**. TC-14 разблокирован и переведён в Pass.
 
 ---
 
@@ -342,6 +341,51 @@
 
 ---
 
+## BUG-010 | [Minor / Medium] Тач-цели мобильных элементов меньше 44×44 px
+
+| Поле | Значение |
+| :--- | :--- |
+| **Key** | BUG-010 |
+| **Summary** | Mobile touch targets are smaller than 44x44 px |
+| **Issue Type** | Bug |
+| **Status** | Open |
+| **Severity** | Minor |
+| **Priority** | Medium |
+| **Component** | UI / Mobile |
+| **Labels** | `mobile`, `touch`, `wcag-2.5.5`, `ui` |
+| **Environment** | Playwright emulation: iPhone 12 (390×844), iPhone SE (375×667), Pixel 7 (412×915), Galaxy S21 (360×800) |
+
+**Шаги воспроизведения:**
+1. Открыть каталог на любом из 4 мобильных профилей (`12_Mobile_Testing/conftest.py`).
+2. Замерить `getBoundingClientRect()` у интерактивных элементов.
+3. Сравнить с рекомендуемым минимумом 44×44 px.
+
+**Expected Result:**
+- Все интерактивные элементы имеют тач-цель не менее 44×44 px.
+
+**Actual Result:**
+
+| Элемент | Размер | Где |
+| :--- | :--- | :--- |
+| Кнопка «Open Menu» | 20×20 px | Шапка, все 4 профиля |
+| Пункты бокового меню | высота 41 px | All Items, About, Logout, Reset App State |
+| Кнопка «Add to cart» | высота 34 px | Каждая карточка товара |
+
+**Влияние:** сложность попадания пальцем, особенно на iPhone SE и Galaxy S21;
+риск случайного тапа по соседнему элементу. Рекомендация WCAG 2.5.5 (AAA) и Apple HIG / Material Design.
+
+**Воспроизводимость:** стабильно, 4/4 профиля.
+**Доказательство:** `12_Mobile_Testing/artifacts/mobile-first-run.log` — 4 failed на размере «Add to cart»;
+в итоговом прогоне три теста переведены в `xfail(strict=True)` с указанием этого бага.
+
+**Рекомендация:** увеличить минимальные размеры до 44×44 px (или добавить невидимый padding,
+расширяющий область нажатия), не меняя визуальный размер иконок.
+
+**Связанные артефакты:** `12_Mobile_Testing/Mobile_Checklist.md` (M-07…M-10),
+`Mobile_Test_Plan.md` (раздел 6).
+
+---
+
 ## Сводка дефектов
 
 | Key | Severity | Priority | Component | Status |
@@ -352,11 +396,12 @@
 | BUG-004 | Minor | Low | Catalog / UI | Open |
 | BUG-005 | Minor | Low | Catalog | Open |
 | BUG-006 | Major | Medium | Checkout | Open |
-| BUG-007 | Major | Medium | UI / Responsive | Open |
+| BUG-007 | Major | Medium | UI / Responsive | Closed (Not a Bug) |
 | BUG-008 | Minor | Low | Performance | Open |
 | BUG-009 | Trivial | Low | Accessibility | Closed (Not a Bug) |
+| BUG-010 | Minor | Medium | UI / Mobile | Open |
 
-**Итого:** 9 зарегистрированных находок — 8 открытых (4 Major, 4 Minor) и 1 закрытая как Not a Bug.
+**Итого:** 10 зарегистрированных находок — 8 открытых (3 Major, 5 Minor) и 2 закрытые как Not a Bug.
 **Рекомендация по релизу:** No-Go до исправления BUG-001 (расхождение сумм) и BUG-002 (скрытая валидация логина).
 
 > Шаблон для новых багов: [`Bug_Report_Template.md`](./Bug_Report_Template.md).

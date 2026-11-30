@@ -40,8 +40,9 @@
 | **Эксплоративное тестирование** | Чартер, эвристики SFDCPOTI, time-box | [09_Exploratory_Testing](./09_Exploratory_Testing) |
 | **Тестовые данные** | Python, детерминированный seed, SQL/JSON | [10_Test_Data](./10_Test_Data) |
 | **Доступность** | axe-core, WCAG 2.1 A/AA, Playwright | [11_Accessibility](./11_Accessibility) |
+| **Мобильное тестирование** | Device emulation, тап-сценарии, генератор профилей, Appium capabilities | [12_Mobile_Testing](./12_Mobile_Testing) |
 | **Отчётность и аналитика** | Test Summary, Defect Analysis, Traceability | [Reports](./Reports) |
-| **CI/CD** | GitHub Actions: UI + API + SQL + a11y | [.github/workflows](./.github/workflows) |
+| **CI/CD** | GitHub Actions: UI + API + SQL + a11y + mobile | [.github/workflows](./.github/workflows) |
 
 ---
 
@@ -104,12 +105,20 @@ QA-Portfolio/
 │   ├── axe_check.py                 # axe-core 4.10.2 через Playwright
 │   ├── README.md
 │   └── artifacts/axe-results.json   # 0 violations на 2 страницах
+├── 12_Mobile_Testing/
+│   ├── generate_mobile_data.py      # 5 профилей, 5 сетей, 4 локали, телефоны
+│   ├── Mobile_Checklist.md          # Вёрстка, тач, сценарии, сеть
+│   ├── Mobile_Test_Plan.md          # Эмуляция vs реальные устройства, метрики
+│   ├── Appium_Capabilities.md       # Конфиги для реальных iOS/Android
+│   ├── conftest.py / test_mobile.py # 8 тестов × 4 профиля (tap, landscape, checkout)
+│   ├── README.md
+│   └── artifacts/                   # mobile-test-data.json, два лога прогонов
 ├── Reports/
 │   ├── Test_Summary_Report.md       # Итоги прогонов, метрики, Go/No-Go
 │   ├── Defect_Analysis.md           # Распределение дефектов и приоритизация
 │   └── Traceability_Matrix.md       # Требования ↔ тесты ↔ баги ↔ автотесты ↔ SQL
 ├── .github/workflows/
-│   └── automation-ci.yml            # 4 джоба: UI, API, SQL, accessibility
+│   └── automation-ci.yml            # 5 джобов: UI, API, SQL, accessibility, mobile
 ├── LICENSE                          # MIT
 └── README.md
 ```
@@ -124,7 +133,7 @@ QA-Portfolio/
 - Тест-план с критериями входа/выхода и **7 методов тест-дизайна** с практическими примерами.
 
 ### Баг-репорты
-- **9 зарегистрированных находок**: 8 открытых дефектов и 1 закрытая как **Not a Bug** (ALT-атрибуты — гипотеза не подтвердилась axe-core).
+- **10 зарегистрированных находок**: 8 открытых дефектов и 2 закрытые как **Not a Bug** (ALT-атрибуты и перекрытие на 390 px — обе гипотезы опровергнуты инструментами).
 - Для каждого — окружение, шаги, фактический/ожидаемый результат, воспроизводимость и workaround.
 - Матрица **Severity × Priority**, аналитика дефектов и шаблон нового бага.
 
@@ -155,8 +164,11 @@ QA-Portfolio/
 - Эксплоративная сессия по чартеру: эвристики SFDCPOTI, хронология находок, рефлексия и обновление чек-листа.
 - Генератор тестовых данных на stdlib с фиксированным seed: JSON для API и INSERT'ы для БД.
 
-### Доступность и отчётность
+### Доступность, мобильные и отчётность
 - axe-core 4.10.2: реальный аудит двух страниц, 0 violations; ложная находка BUG-009 закрыта как Not a Bug.
+- Мобильные: 5 профилей устройств, 4 реально прогонялись; тап-сценарии, смена ориентации, полный чекаут на мобиле.
+- Найден **BUG-010** (тач-цели 20 / 34 / 41 px вместо 44), а подозрение на перекрытие (**BUG-007**) опровергнуто замерами и закрыто как Not a Bug.
+- 12 xfail в мобильных тестах — это не «скрытые падения»: у каждого указан BUG-010, и после исправления pytest даст XPASS.
 - `Reports/Test_Summary_Report.md` — метрики прогонов и вердикт **No-Go** с обоснованием.
 - `Reports/Defect_Analysis.md` — распределение дефектов, приоритизация исправлений.
 - `Reports/Traceability_Matrix.md` — требования ↔ тест-кейсы ↔ баги ↔ автотесты ↔ API ↔ SQL, плюс 4 честно описанных пробела покрытия.
@@ -171,6 +183,8 @@ QA-Portfolio/
 | Locust | — | 117 запросов, 0 отказов, p95 500 мс |
 | axe-core | — | 0 violations на 2 страницах |
 | Генератор данных | — | 10 клиентов, 10 товаров, 5 броней |
+| Мобильные тесты | `mobile-first-run.log` — 4 failed, 20 passed | `mobile-run.log` — 20 passed, 12 xfailed |
+| Генератор мобильных данных | — | 5 профилей, 5 сетей, 4 локали |
 
 Оба первых лога оставлены намеренно: по ним видно, как выглядит настоящая отладка,
 а не только идеальный результат.
@@ -214,6 +228,11 @@ python axe_check.py
 # 7. Генерация тестовых данных
 cd ../10_Test_Data
 python generate_data.py
+
+# 8. Мобильное тестирование
+cd ../12_Mobile_Testing
+python generate_mobile_data.py
+python -m pytest
 ```
 
 ---
@@ -225,7 +244,7 @@ python generate_data.py
 | Проверок в чек-листе | 60+ |
 | Тест-кейсов | 14 |
 | Методов тест-дизайна | 7 |
-| Баг-репортов | 9 |
+| Баг-репортов | 10 |
 | Postman-запросов | 15 |
 | API-тест-кейсов | 17 |
 | SQL-запросов | 26 |
@@ -237,7 +256,9 @@ python generate_data.py
 | Сгенерированных записей данных | 25 |
 | Страниц в axe-аудите | 2 |
 | Отчётов в `Reports/` | 3 |
-| Джоб в GitHub Actions | 4 |
+| Мобильных профилей | 5 |
+| Мобильных тестовых случаев | 32 (8 × 4 профиля) |
+| Джоб в GitHub Actions | 5 |
 
 ---
 

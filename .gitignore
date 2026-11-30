@@ -227,3 +227,4 @@ __marimo__/
 !03_API_Testing/artifacts/*.log
 !04_SQL/artifacts/*.log
 !07_Performance_Testing/artifacts/*.log
+!12_Mobile_Testing/artifacts/*.log
