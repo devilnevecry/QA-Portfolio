@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Portfolio — real run dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         color:#1b2430; background:#f4f6f8; }
+  header { background:#12263a; color:#fff; padding:34px 6vw; }
+  header h1 { margin:0 0 6px; font-size:30px; letter-spacing:-.5px; }
+  header p { margin:0; color:#a9c1d5; }
+  main { max-width:1180px; margin:0 auto; padding:34px 24px 70px; }
+  h2 { font-size:19px; margin:34px 0 16px; color:#12263a; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid #dde3e9; border-radius:10px; padding:18px;
+           box-shadow:0 1px 2px rgba(16,36,56,.05); }
+  .card-title { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#6b7c8f; }
+  .card-value { font-size:34px; font-weight:700; margin:8px 0 2px; color:#12263a; }
+  .card-sub { font-size:12px; color:#7c8b9a; }
+  .panel { background:#fff; border:1px solid #dde3e9; border-radius:10px; padding:22px; margin-top:16px; }
+  .row { display:grid; grid-template-columns:190px 1fr 90px; align-items:center; gap:14px; margin:12px 0; }
+  .label { color:#425466; font-size:14px; }
+  .track { background:#e9edf1; height:10px; border-radius:6px; overflow:hidden; }
+  .fill { height:100%; border-radius:6px; }
+  .value { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:9px 8px; border-bottom:1px solid #e7ebef; }
+  th { color:#6b7c8f; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  figure { margin:0; background:#fff; border:1px solid #dde3e9; border-radius:10px; overflow:hidden; }
+  figure img { width:100%; display:block; background:#fff; }
+  figcaption { padding:9px 12px; font-size:12px; color:#5e6f80; word-break:break-all; }
+  footer { text-align:center; color:#8392a1; font-size:12px; padding:30px; }
+  code { background:#eef2f5; padding:2px 5px; border-radius:4px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>QA Portfolio · реальные прогоны</h1>
+  <p>Метрики собраны из логов, а не вбиты вручную · 2026-11-30</p>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><div class="card-title">UI автотесты</div><div class="card-value">26 passed</div><div class="card-sub">22.50s · Playwright</div></div>
+    <div class="card"><div class="card-title">API assertion</div><div class="card-value">32</div><div class="card-sub">15 requests · 0 failed</div></div>
+    <div class="card"><div class="card-title">SQL запросов</div><div class="card-value">26</div><div class="card-sub">0 ошибок · SQLite</div></div>
+    <div class="card"><div class="card-title">Мобильные</div><div class="card-value">20 passed</div><div class="card-sub">12 xfailed (BUG-010)</div></div>
+    <div class="card"><div class="card-title">Нагрузка</div><div class="card-value">123 req</div><div class="card-sub">p95 500 мс · 0 отказов</div></div>
+    <div class="card"><div class="card-title">Accessibility</div><div class="card-value">0 violations</div><div class="card-sub">2 страницы · axe-core</div></div>
+  </div>
+
+  <h2>Детали по прогонам</h2>
+  <div class="panel">
+    <div class="row"><span class="label">UI: успешные тесты</span><div class="track"><div class="fill" style="width:100%;background:#2e7d5b"></div></div><span class="value">26 / 26</span></div>
+    <div class="row"><span class="label">API: успешные assertion</span><div class="track"><div class="fill" style="width:100%;background:#2e7d5b"></div></div><span class="value">32 / 32</span></div>
+    <div class="row"><span class="label">Мобильные: passed</span><div class="track"><div class="fill" style="width:62%;background:#3f7cac"></div></div><span class="value">20 / 32</span></div>
+    <div class="row"><span class="label">Мобильные: xfail (известный баг)</span><div class="track"><div class="fill" style="width:100%;background:#d08a2e"></div></div><span class="value">12</span></div>
+    <div class="row"><span class="label">Нагрузка: отказы</span><div class="track"><div class="fill" style="width:2%;background:#c0392b"></div></div><span class="value">0 / 123</span></div>
+  </div>
+
+  <h2>Дефекты</h2>
+  <div class="panel">
+    <table>
+      <tr><th>Статус</th><th>Количество</th><th>Комментарий</th></tr>
+      <tr><td>Open</td><td>6</td><td>в том числе 1 Major (BUG-006)</td></tr>
+      <tr><td>Closed — Not a Bug</td><td>4</td><td>гипотезы опровергнуты инструментами</td></tr>
+    </table>
+  </div>
+
+  <h2>Скриншоты-доказательства (1920×1080 / 390×844)</h2>
+  <div class="gallery"><figure><img src="../13_Evidence/artifacts/01_login_page_1920x1080.png" alt="01_login_page_1920x1080.png"><figcaption>01_login_page_1920x1080.png</figcaption></figure>
+<figure><img src="../13_Evidence/artifacts/02_login_validation_1920x1080.png" alt="02_login_validation_1920x1080.png"><figcaption>02_login_validation_1920x1080.png</figcaption></figure>
+<figure><img src="../13_Evidence/artifacts/03_catalog_1920x1080.png" alt="03_catalog_1920x1080.png"><figcaption>03_catalog_1920x1080.png</figcaption></figure>
+<figure><img src="../13_Evidence/artifacts/04_cart_two_items_1920x1080.png" alt="04_cart_two_items_1920x1080.png"><figcaption>04_cart_two_items_1920x1080.png</figcaption></figure>
+<figure><img src="../13_Evidence/artifacts/05_checkout_after_remove_1920x1080.png" alt="05_checkout_after_remove_1920x1080.png"><figcaption>05_checkout_after_remove_1920x1080.png</figcaption></figure>
+<figure><img src="../13_Evidence/artifacts/06_order_complete_1920x1080.png" alt="06_order_complete_1920x1080.png"><figcaption>06_order_complete_1920x1080.png</figcaption></figure>
+<figure><img src="../13_Evidence/artifacts/07_bug006_alpha_postal_code_1920x1080.png" alt="07_bug006_alpha_postal_code_1920x1080.png"><figcaption>07_bug006_alpha_postal_code_1920x1080.png</figcaption></figure>
+<figure><img src="../13_Evidence/artifacts/08_mobile_catalog_390x844.png" alt="08_mobile_catalog_390x844.png"><figcaption>08_mobile_catalog_390x844.png</figcaption></figure>
+<figure><img src="../13_Evidence/artifacts/09_bug010_touch_target_390x844.png" alt="09_bug010_touch_target_390x844.png"><figcaption>09_bug010_touch_target_390x844.png</figcaption></figure></div>
+
+  <h2>Источники данных</h2>
+  <div class="panel">
+    <table>
+      <tr><th>Метрика</th><th>Файл</th></tr>
+      <tr><td>UI</td><td><code>05_Automation/artifacts/pytest-run.log</code></td></tr>
+      <tr><td>API</td><td><code>03_API_Testing/artifacts/newman-run.log</code></td></tr>
+      <tr><td>SQL</td><td><code>04_SQL/artifacts/query-results.log</code></td></tr>
+      <tr><td>Нагрузка</td><td><code>07_Performance_Testing/artifacts/locust-results_stats.csv</code></td></tr>
+      <tr><td>Accessibility</td><td><code>11_Accessibility/artifacts/axe-results.json</code></td></tr>
+      <tr><td>Мобильные</td><td><code>12_Mobile_Testing/artifacts/mobile-run.log</code></td></tr>
+      <tr><td>Скриншоты</td><td><code>13_Evidence/artifacts/</code></td></tr>
+    </table>
+  </div>
+</main>
+<footer>Сгенерировано <code>Reports/generate_dashboard.py</code> из реальных логов</footer>
+</body>
+</html>

@@ -8,18 +8,18 @@
 | Требование | Тест-кейс | Статус TC | Дефект | Автотест | API-тест | SQL-проверка |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | REQ-AUTH-01 · вход валидного пользователя | TC-01 | ✅ Pass | — | `test_login_with_valid_credentials` | API-02 | — |
-| REQ-AUTH-02 · отказ при неверных данных | TC-02, TC-04 | ✅ Pass | BUG-002 | `test_login_with_invalid_password`, `test_login_validation_matrix` | API-03 | — |
+| REQ-AUTH-02 · отказ при неверных данных | TC-02, TC-04 | ✅ Pass | BUG-002 closed (Not a Bug) | `test_login_with_invalid_password`, `test_login_validation_matrix` | API-03 | — |
 | REQ-AUTH-03 · блокировка учётки | TC-03 | ✅ Pass | — | `test_login_locked_out_user` | — | `customers.is_blocked` (7.6) |
 | REQ-AUTH-04 · завершение сессии | TC-13 | ✅ Pass | — | `test_logout` | API-12 (403 без токена) | — |
 | REQ-CAT-01 · отображение каталога | TC-06 (часть) | ✅ Pass | — | `test_inventory_loads` | API-04 | `products.is_active` (1.1) |
 | REQ-CAT-02 · сортировка | TC-08 | ✅ Pass | BUG-005 (problem_user) | `test_sort_by_price_low_to_high` | — | — |
-| REQ-CART-01 · добавление/удаление | TC-06, TC-07 | ✅ Pass | BUG-001 | `test_add_to_cart_updates_badge`, `test_remove_item_from_cart` | — | `order_items` (2.2) |
+| REQ-CART-01 · добавление/удаление | TC-06, TC-07 | ✅ Pass | BUG-001 closed (Not a Bug) | `test_add_to_cart_updates_badge`, `test_remove_item_from_cart` | — | `order_items` (2.2) |
 | REQ-CHK-01 · оформление заказа | TC-09 | ✅ Pass | — | `test_checkout_happy_path` | API-08, API-10 | `orders` (2.1) |
 | REQ-CHK-02 · валидация формы | TC-10, TC-11 | ❌ Fail / ✅ | BUG-006 | `test_checkout_required_fields` | API-09 | — |
-| REQ-CHK-03 · расчёт суммы и налога | TC-12 | ✅ Pass | BUG-001 | `test_total_calculation` | API-16 | 3.3, 7.1 |
+| REQ-CHK-03 · расчёт суммы и налога | TC-12 | ✅ Pass | BUG-001 closed; скриншот $10.79 | `test_total_calculation` | API-16 | 3.3, 7.1 |
 | REQ-UI-01 · адаптивность | TC-14, M-01…M-06 | ✅ Pass | BUG-007 closed, BUG-010 open | `12_Mobile_Testing/test_mobile.py` (4 профиля) | — | — |
 | REQ-UI-02 · доступность | UI-06 (чек-лист) | ✅ Pass | BUG-009 closed | `test_menu_button_touch_target` (xfail) | — | — |
-| REQ-DATA-01 · целостность данных | — | — | BUG-001, BUG-006 | — | API-05, API-17 | 6.2, 7.1–7.3 |
+| REQ-DATA-01 · целостность данных | — | — | BUG-006 (BUG-001 закрыт) | — | API-05, API-17 | 6.2, 7.1–7.3 |
 | REQ-PERF-01 · время отклика | — | — | BUG-008 | — | API-15 | — |
 | REQ-API-01 · авторизация по токену | — | — | — | — | API-02, API-12 | — |
 | REQ-API-02 · CRUD бронирований | — | — | — | — | API-08…API-14 | — |
@@ -50,7 +50,7 @@
 ## 4. Как читать матрицу
 
 - ✅ Pass — требование проверено, дефектов нет.
-- ❌ Fail — найден дефект, заведён баг.
+- ❌ Fail — найден дефект, заведён баг (после проверки может быть закрыт как Not a Bug).
 - ⚠️ Blocked — проверить нельзя из-за другого дефекта.
 - Прочерк — требование проверяется другим видом тестирования (API/SQL/нагрузка).
 

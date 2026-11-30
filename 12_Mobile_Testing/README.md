@@ -12,7 +12,7 @@
 | `test_mobile.py` | 8 параметризованных тестов × 4 профиля |
 | `artifacts/mobile-test-data.json` | 5 профилей, 5 сетей, 4 локали, 12 телефонов, 8 индексов |
 | `artifacts/mobile-first-run.log` | Первый прогон: 4 failed / 20 passed / 8 xfailed |
-| `artifacts/mobile-run.log` | Итог: 20 passed / 12 xfailed |
+| `artifacts/mobile-run.log` | Итог: 20 passed / 12 xfailed in 29.37s |
 
 ## Запуск
 

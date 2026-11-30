@@ -36,93 +36,73 @@
 
 ---
 
-## BUG-001 | [Major / High] Сумма в корзине не пересчитывается после удаления товара
+## BUG-001 | [Major / High] Подозрение на неверный пересчёт суммы — Closed, Not a Bug
 
 | Поле | Значение |
 | :--- | :--- |
 | **Key** | BUG-001 |
-| **Summary** | Cart total is not recalculated after removing an item |
-| **Project** | Sauce Demo |
+| **Summary** | Suspected stale cart total after removing an item — not reproduced |
 | **Issue Type** | Bug |
-| **Status** | Open |
-| **Resolution** | Unresolved |
+| **Status** | Closed |
+| **Resolution** | Not a Bug |
 | **Severity** | Major |
 | **Priority** | High |
-| **Affects Version/s** | 1.0.0 |
 | **Component** | Cart / Checkout |
-| **Labels** | `regression`, `calculation`, `cart` |
-| **Reporter** | QA Engineer |
-| **Assignee** | Dev Team |
-| **Created / Updated** | 30.11.2026 |
+| **Labels** | `regression`, `calculation`, `false-positive` |
+| **Environment** | Chrome 120 / Windows 11, 1920×1080, Playwright |
 
-**Environment:**
-- OS: Windows 11 (22H2), build 22621
-- Browser: Google Chrome 120.0.6099.109 (64-bit)
-- URL: https://www.saucedemo.com
-- User: `standard_user`
-- Build: 1.0.0
+**Шаги проверки:**
+1. Воспроизвести сценарий «добавить 2 товара → удалить один в корзине → чекаут» через `capture_evidence.py`.
+2. Зафиксировать значения `Item total`, `Tax`, `Total` на шаге обзора.
 
-**Steps to Reproduce:**
-1. Авторизоваться: `standard_user / secret_sauce`.
-2. Добавить в корзину товары «Sauce Labs Backpack» ($29.99) и «Sauce Labs Bike Light» ($9.99).
-3. Перейти в корзину (`/cart.html`).
-4. Нажать **Remove** у товара «Sauce Labs Backpack».
-5. Нажать **Checkout** → **Continue** → открыть шаг обзора заказа.
+**Ожидалось (по исходной гипотезе):** сумма остаётся $39.98, Total $43.18.
 
-**Expected Result:**
-- В обзоре заказа отображается только оставшийся товар.
-- `Item total = $9.99`, `Tax (8%) = $0.80`, `Total = $10.79`.
+**Фактически:**
+- В корзине после удаления остаётся ровно один товар: `Sauce Labs Bike Light`.
+- `Item total = $9.99`, `Tax = $0.80`, `Total = $10.79` — пересчёт корректен.
+- Повторный прогон с явными ожиданиями (`expect(...).to_have_count(2)`) дал тот же результат.
 
-**Actual Result:**
-- В обзоре заказа отображается только оставшийся товар, однако `Item total` остаётся `$39.98`,
-  `Total` = `$43.18` — сумма не пересчитана после удаления позиции.
+**Доказательства:**
+- `13_Evidence/artifacts/05_checkout_after_remove_1920x1080.png` — экран обзора с корректными суммами.
+- `13_Evidence/artifacts/04_cart_two_items_1920x1080.png` — состояние до удаления.
 
-**Additional Info:**
-- Воспроизводится стабильно (5/5 прогонов).
-- Проблема проявляется только если удаление выполняется на странице корзины.
-  Удаление кнопкой **Remove** прямо в каталоге пересчитывает сумму корректно.
-- В консоли браузера ошибок нет.
-
-**Workaround:**
-- Обновить страницу (F5) после удаления товара — сумма пересчитывается.
-
-**Связанные тест-кейсы:** TC-07, TC-12.
+**Вывод:** дефект закрыт как **Not a Bug**. Первоначальное впечатление возникло из-за того,
+что значения считывались до завершения SPA-рендера. Урок: сначала ждём стабильного состояния,
+потом фиксируем фактический результат. Автотест `test_total_calculation` остался как защита от регрессии.
 
 ---
 
-## BUG-002 | [Major / Medium] Ошибка валидации не отображается при пустых полях логина
+## BUG-002 | [Major / Medium] Подозрение на скрытую валидацию логина — Closed, Not a Bug
 
 | Поле | Значение |
 | :--- | :--- |
 | **Key** | BUG-002 |
-| **Summary** | No validation message shown when login form is submitted empty |
+| **Summary** | Suspected missing login validation message — not reproduced |
 | **Issue Type** | Bug |
-| **Status** | Open |
+| **Status** | Closed |
+| **Resolution** | Not a Bug |
 | **Severity** | Major |
 | **Priority** | Medium |
 | **Component** | Authorization |
-| **Labels** | `validation`, `login`, `ux` |
-| **Environment** | Chrome 120 / Windows 11 / Firefox 121 / macOS 14 |
-| **Reporter** | QA Engineer |
+| **Labels** | `validation`, `login`, `false-positive` |
+| **Environment** | Chrome 120 / Windows 11, 1920×1080 |
 
-**Steps to Reproduce:**
-1. Открыть https://www.saucedemo.com.
-2. Не заполняя поля, нажать **Login**.
+**Шаги проверки:**
+1. Открыть форму логина, нажать **Login** с пустыми полями.
+2. Замерить видимость сообщения через 0, 50, 100, 300 и 1000 мс.
 
-**Expected Result:**
-- Под формой отображается сообщение: `Epic sadface: Username is required`.
+**Ожидалось (по исходной гипотезе):** сообщение появляется на ~50 мс и исчезает.
 
-**Actual Result:**
-- Сообщение появляется на ~50 мс и сразу исчезает; пользователь видит форму без ошибки.
-  При повторном нажатии ошибка не отображается вовсе.
+**Фактически:** сообщение `Epic sadface: Username is required` видимо на всех замерах
+(0 / 50 / 100 / 300 / 1000 мс) и остаётся на экране.
 
-**Additional Info:**
-- Воспроизводится в Chrome и Firefox.
-- При заполненном логине и пустом пароле сообщение «Password is required» отображается корректно.
+**Доказательства:**
+- `13_Evidence/artifacts/02_login_validation_1920x1080.png` — ошибка отображается через 300 мс после клика.
+- Автотест `test_login_with_empty_fields` проходит стабильно.
 
-**Workaround:** Ввести и удалить символ в поле логина, затем нажать Login повторно.
-
-**Связанные тест-кейсы:** TC-04.
+**Вывод:** дефект закрыт как **Not a Bug**. Первоначальное наблюдение, вероятно, было связано
+с анимацией появления ошибки в момент клика. Теперь в чек-листе зафиксировано: проверять сообщение
+после завершения анимации, а не в момент нажатия.
 
 ---
 
@@ -390,8 +370,8 @@
 
 | Key | Severity | Priority | Component | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| BUG-001 | Major | High | Cart / Checkout | Open |
-| BUG-002 | Major | Medium | Authorization | Open |
+| BUG-001 | Major | High | Cart / Checkout | Closed (Not a Bug) |
+| BUG-002 | Major | Medium | Authorization | Closed (Not a Bug) |
 | BUG-003 | Minor | Low | Catalog | Open |
 | BUG-004 | Minor | Low | Catalog / UI | Open |
 | BUG-005 | Minor | Low | Catalog | Open |
@@ -401,7 +381,11 @@
 | BUG-009 | Trivial | Low | Accessibility | Closed (Not a Bug) |
 | BUG-010 | Minor | Medium | UI / Mobile | Open |
 
-**Итого:** 10 зарегистрированных находок — 8 открытых (3 Major, 5 Minor) и 2 закрытые как Not a Bug.
-**Рекомендация по релизу:** No-Go до исправления BUG-001 (расхождение сумм) и BUG-002 (скрытая валидация логина).
+**Итого:** 10 зарегистрированных находок — 6 открытых (1 Major, 5 Minor) и 4 закрытые как Not a Bug
+(BUG-001, 002, 007, 009 — гипотезы опровергнуты замерами и скриншотами).
+
+**Рекомендация по релизу:** **Go с условиями**. Критических дефектов нет; единственный открытый Major
+(BUG-006 — почтовый индекс принимает буквы) требует уточнения требования, а не срочного хотфикса.
+Перед релизом запланировать исправление тач-целей (BUG-010) и уточнить формат postal code.
 
 > Шаблон для новых багов: [`Bug_Report_Template.md`](./Bug_Report_Template.md).

@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-11-30",
+  "ui": {
+    "passed": "26",
+    "duration": "22.50s"
+  },
+  "api": {
+    "requests": "15",
+    "assertions": "32",
+    "failed": "0",
+    "avg_ms": "206"
+  },
+  "sql": {
+    "queries": "26"
+  },
+  "mobile": {
+    "passed": "20",
+    "xfailed": "12"
+  },
+  "load": {
+    "requests": "123",
+    "failures": "0",
+    "avg_ms": "275.63286178893924",
+    "p95_ms": "500",
+    "rps": "4.23"
+  },
+  "a11y": {
+    "violations": 0,
+    "passes": 44,
+    "pages": 2
+  },
+  "bugs": {
+    "open": 6,
+    "closed_not_bug": 4
+  },
+  "screenshots": [
+    "01_login_page_1920x1080.png",
+    "02_login_validation_1920x1080.png",
+    "03_catalog_1920x1080.png",
+    "04_cart_two_items_1920x1080.png",
+    "05_checkout_after_remove_1920x1080.png",
+    "06_order_complete_1920x1080.png",
+    "07_bug006_alpha_postal_code_1920x1080.png",
+    "08_mobile_catalog_390x844.png",
+    "09_bug010_touch_target_390x844.png"
+  ]
+}

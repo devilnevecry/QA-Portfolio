@@ -62,7 +62,7 @@ newman run Demo_API.postman_collection.json \
 │      prerequest-scripts │                  3 │                  0 │
 │              assertions │                 32 │                  0 │
 └─────────────────────────┴────────────────────┴────────────────────┘
-average response time: 187ms [min: 163ms, max: 523ms]
+average response time: 206ms [min: 167ms, max: 575ms]
 ```
 
 ## Расхождения с ожидаемым контрактом (найдено в первом прогоне)

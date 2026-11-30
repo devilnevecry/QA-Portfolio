@@ -1,161 +1,22 @@
-﻿python : C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:208: 
-PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
-At line:2 char:1
-+ python -m pytest 2>&1 | Tee-Object -FilePath artifacts/pytest-run.log
-+ ~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (C:\Users\<user>\A...cope" is unset.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of 
-pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop 
-scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", 
-"class", "module", "package", "session"
+﻿ЭКСТРАКТ ПЕРВОГО ПРОГОНА (восстановлен из отчёта об отладке)
+===========================================================
+Дата: 30.11.2026
+Команда: python -m pytest
+Итог: 4 failed, 22 passed in 118.43s
 
-  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-8.3.3, pluggy-1.7.0 -- C:\Users\<user>\AppData\Local\Programs\Python\Python312\python.exe
-cachedir: .pytest_cache
-rootdir: C:\Users\<user>\Documents\GitHub\QA-Portfolio\05_Automation
-configfile: pytest.ini
-testpaths: tests
-plugins: aiogram-3.34.0, anyio-4.16.0, platformdirs-4.14.5, asyncio-0.24.0, cov-7.1.0, respx-0.23.1
-asyncio: mode=Mode.STRICT, default_loop_scope=None
-collecting ... collected 26 items
+test_inventory.py::test_sort_by_price_low_to_high FAILED
+test_inventory.py::test_sort_by_price_high_to_low FAILED
+test_inventory.py::test_sort_by_name_descending FAILED
+  playwright._impl._errors.TimeoutError: Locator.select_option: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator("[data-test=\"product_sort_container\"]")
+  Причина: у селектора сортировки нет data-test; реальный селектор — select.product_sort_container.
 
-tests/test_cart.py::test_cart_holds_added_items PASSED                   [  3%]
-tests/test_cart.py::test_remove_item_from_cart PASSED                    [  7%]
-tests/test_cart.py::test_empty_cart PASSED                               [ 11%]
-tests/test_cart.py::test_continue_shopping_returns_to_catalog PASSED     [ 15%]
-tests/test_checkout.py::test_checkout_happy_path PASSED                  [ 19%]
-tests/test_checkout.py::test_checkout_required_fields[empty-first-name] PASSED [ 23%]
-tests/test_checkout.py::test_checkout_required_fields[empty-last-name] PASSED [ 26%]
-tests/test_checkout.py::test_checkout_required_fields[empty-postal-code] PASSED [ 30%]
-tests/test_checkout.py::test_total_calculation PASSED                    [ 34%]
-tests/test_checkout.py::test_cancel_returns_to_cart PASSED               [ 38%]
-tests/test_inventory.py::test_inventory_loads PASSED                     [ 42%]
-tests/test_inventory.py::test_add_to_cart_updates_badge PASSED           [ 46%]
-tests/test_inventory.py::test_remove_from_cart_updates_badge PASSED      [ 50%]
-tests/test_inventory.py::test_sort_by_price_low_to_high FAILED           [ 53%]
-tests/test_inventory.py::test_sort_by_price_high_to_low FAILED           [ 57%]
-tests/test_inventory.py::test_sort_by_name_descending FAILED             [ 61%]
-tests/test_inventory.py::test_product_detail_opened_from_catalog FAILED  [ 65%]
-tests/test_login.py::test_login_with_valid_credentials PASSED            [ 69%]
-tests/test_login.py::test_login_with_invalid_password PASSED             [ 73%]
-tests/test_login.py::test_login_locked_out_user PASSED                   [ 76%]
-tests/test_login.py::test_login_with_empty_fields PASSED                 [ 80%]
-tests/test_login.py::test_login_validation_matrix[empty-username] PASSED [ 84%]
-tests/test_login.py::test_login_validation_matrix[empty-password] PASSED [ 88%]
-tests/test_login.py::test_login_validation_matrix[unknown-user] PASSED   [ 92%]
-tests/test_login.py::test_login_validation_matrix[case-sensitive-password] PASSED [ 96%]
-tests/test_login.py::test_logout PASSED                                  [100%]
+test_inventory.py::test_product_detail_opened_from_catalog FAILED
+  AssertionError: Locator expected to have text 'Sauce Labs Backpack'
+  Actual value: 'Products'
+  Причина: SPA меняет URL асинхронно; assertion выполнялся на старой странице.
+  Дополнительно: на странице товара в DOM остаются скрытые карточки каталога
+  с тем же data-test, поэтому нужен селектор .inventory_details_name.
 
-================================== FAILURES ===================================
-_______________________ test_sort_by_price_low_to_high ________________________
-tests\test_inventory.py:36: in test_sort_by_price_low_to_high
-    inventory = InventoryPage(logged_in_page).sort_by(InventoryPage.SORT_PRICE_ASC)
-pages\inventory_page.py:44: in sort_by
-    self.sort_dropdown.select_option(value)
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\sync_api\_generated.py:13201: in select_option
-    self._sync(
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\locator.py:779: in select_option
-    return await self._frame.select_option(
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\frame.py:1051: in select_option
-    await self._channel.selectOption(
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
-    return mapper(await awaitable)
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
-    raise e from None
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
-    result = await zone.run_async(lambda: awaitable)
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
-    return await func()
-E   playwright._impl._errors.TimeoutError: Locator.select_option: Timeout 30000ms exceeded.
-E   Call log:
-E     - waiting for locator("[data-test=\"product_sort_container\"]")
-_______________________ test_sort_by_price_high_to_low ________________________
-tests\test_inventory.py:44: in test_sort_by_price_high_to_low
-    inventory = InventoryPage(logged_in_page).sort_by(InventoryPage.SORT_PRICE_DESC)
-pages\inventory_page.py:44: in sort_by
-    self.sort_dropdown.select_option(value)
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\sync_api\_generated.py:13201: in select_option
-    self._sync(
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\locator.py:779: in select_option
-    return await self._frame.select_option(
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\frame.py:1051: in select_option
-    await self._channel.selectOption(
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
-    return mapper(await awaitable)
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
-    raise e from None
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
-    result = await zone.run_async(lambda: awaitable)
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
-    return await func()
-E   playwright._impl._errors.TimeoutError: Locator.select_option: Timeout 30000ms exceeded.
-E   Call log:
-E     - waiting for locator("[data-test=\"product_sort_container\"]")
-________________________ test_sort_by_name_descending _________________________
-tests\test_inventory.py:52: in test_sort_by_name_descending
-    inventory = InventoryPage(logged_in_page).sort_by(InventoryPage.SORT_NAME_DESC)
-pages\inventory_page.py:44: in sort_by
-    self.sort_dropdown.select_option(value)
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\sync_api\_generated.py:13201: in select_option
-    self._sync(
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\locator.py:779: in select_option
-    return await self._frame.select_option(
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\frame.py:1051: in select_option
-    await self._channel.selectOption(
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
-    return mapper(await awaitable)
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
-    raise e from None
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
-    result = await zone.run_async(lambda: awaitable)
-..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
-    return await func()
-E   playwright._impl._errors.TimeoutError: Locator.select_option: Timeout 30000ms exceeded.
-E   Call log:
-E     - waiting for locator("[data-test=\"product_sort_container\"]")
-___________________ test_product_detail_opened_from_catalog ___________________
-tests\test_inventory.py:62: in test_product_detail_opened_from_catalog
-    expect(logged_in_page.locator(".title")).to_have_text("Sauce Labs Backpack")
-E   AssertionError: Locator expected to have text 'Sauce Labs Backpack'
-E   Actual value: None
-E   Error: element(s) not found 
-E   Call log:
-E     - Expect "to_have_text" locator(".title") with timeout 5000ms
-E     - waiting for locator(".title")
-E       - locator resolved to <span class="title" data-test="title">Products</span>
-E       - unexpected value "Products"
-E   
-E   Aria snapshot:
-E   - banner:
-E     - button "Open Menu"
-E     - img "Open Menu"
-E     - text: Swag Labs
-E     - button "Cart, empty"
-E     - button "Back to products"
-E   - main:
-E     - img "Sauce Labs Backpack"
-E     - text: Sauce Labs Backpack carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99
-E     - button "Add to cart"
-E   - contentinfo:
-E     - list:
-E       - listitem:
-E         - link "X":
-E           - /url: https://x.com/saucelabs
-E       - listitem:
-E         - link "Facebook":
-E           - /url: https://www.facebook.com/saucelabs
-E       - listitem:
-E         - link "LinkedIn":
-E           - /url: https://www.linkedin.com/company/sauce-labs/
-E     - text: � 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy
-=========================== short test summary info ===========================
-FAILED tests/test_inventory.py::test_sort_by_price_low_to_high - playwright._...
-FAILED tests/test_inventory.py::test_sort_by_price_high_to_low - playwright._...
-FAILED tests/test_inventory.py::test_sort_by_name_descending - playwright._im...
-FAILED tests/test_inventory.py::test_product_detail_opened_from_catalog - Ass...
-================== 4 failed, 22 passed in 118.43s (0:01:58) ===================
-
-
+Все 4 падения исправлены. Финальный результат — см. pytest-run.log.

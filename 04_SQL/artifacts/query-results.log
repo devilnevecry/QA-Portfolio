@@ -1,4 +1,4 @@
-﻿schema.sql: ╤é╨░╨▒╨╗╨╕╤å╤ï ╤ü╨╛╨╖╨┤╨░╨╜╤ï, ╤é╨╡╤ü╤é╨╛╨▓╤ï╨╡ ╨┤╨░╨╜╨╜╤ï╨╡ ╨╖╨░╨│╤Ç╤â╨╢╨╡╨╜╤ï
+schema.sql: таблицы созданы, тестовые данные загружены
 
 --- query 01 ---
 SELECT id, sku, name, price, stock_qty FROM products WHERE is_active = 1 ORDER BY name
@@ -155,12 +155,12 @@ rows: 4
    ('Petr Ivanov', 'petr@example.com', 2, 13.99, '2026-01-13 14:30:00')
 
 --- query 18 ---
-WITH anomalies AS ( SELECT o.id, '╨í╤â╨╝╨╝╨░ ╨╜╨╡ ╤ü╨╛╨▓╨┐╨░╨┤╨░╨╡╤é ╤ü ╨┐╨╛╨╖╨╕╤å╨╕╤Å╨╝╨╕' AS issue FROM orders o JOIN ( SELECT order_id, SUM(qty * unit_price) AS items_sum FROM order_items GROUP BY order_...
+WITH anomalies AS ( SELECT o.id, 'Сумма не совпадает с позициями' AS issue FROM orders o JOIN ( SELECT order_id, SUM(qty * unit_price) AS items_sum FROM order_items GROUP BY order_...
 columns: ['order_id', 'issue', 'status', 'total_amount']
 rows: 3
-   (4, '╨í╤â╨╝╨╝╨░ ╨╜╨╡ ╤ü╨╛╨▓╨┐╨░╨┤╨░╨╡╤é ╤ü ╨┐╨╛╨╖╨╕╤å╨╕╤Å╨╝╨╕', 'paid', 100)
-   (5, '╨₧╤é╨╝╨╡╨╜╤æ╨╜, ╨╜╨╛ ╨╛╨┐╨╗╨░╤ç╨╡╨╜', 'cancelled', 19.99)
-   (10, '╨₧╨┐╨╗╨░╤ç╨╡╨╜, ╨╜╨╛ ╨▒╨╡╨╖ ╨┐╨╗╨░╤é╨╡╨╢╨░', 'paid', 9.99)
+   (4, 'Сумма не совпадает с позициями', 'paid', 100)
+   (5, 'Отменён, но оплачен', 'cancelled', 19.99)
+   (10, 'Оплачен, но без платежа', 'paid', 9.99)
 
 --- query 19 ---
 SELECT o.id, o.total_amount, SUM(oi.qty * oi.unit_price) AS items_sum, o.total_amount - SUM(oi.qty * oi.unit_price) AS diff FROM orders o JOIN order_items oi ON oi.order_id = o.id ...
@@ -210,5 +210,5 @@ rows: 5
    ('refunded', 1, 19.99, '2026-01-13 14:30:00', '2026-01-13 14:30:00')
    ('cancelled', 1, 19.99, '2026-01-09 15:10:00', '2026-01-09 15:10:00')
 
-╨Æ╤ï╨┐╨╛╨╗╨╜╨╡╨╜╨╛ ╨╖╨░╨┐╤Ç╨╛╤ü╨╛╨▓: 26
+Выполнено запросов: 26
 

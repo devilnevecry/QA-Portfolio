@@ -41,7 +41,8 @@
 | **Тестовые данные** | Python, детерминированный seed, SQL/JSON | [10_Test_Data](./10_Test_Data) |
 | **Доступность** | axe-core, WCAG 2.1 A/AA, Playwright | [11_Accessibility](./11_Accessibility) |
 | **Мобильное тестирование** | Device emulation, тап-сценарии, генератор профилей, Appium capabilities | [12_Mobile_Testing](./12_Mobile_Testing) |
-| **Отчётность и аналитика** | Test Summary, Defect Analysis, Traceability | [Reports](./Reports) |
+| **Отчётность и аналитика** | Test Summary, Defect Analysis, Traceability, живой дашборд | [Reports](./Reports) |
+| **Визуальные доказательства** | Реальные скрины 1920×1080 и 390×844 | [13_Evidence](./13_Evidence) |
 | **CI/CD** | GitHub Actions: UI + API + SQL + a11y + mobile | [.github/workflows](./.github/workflows) |
 
 ---
@@ -113,10 +114,18 @@ QA-Portfolio/
 │   ├── conftest.py / test_mobile.py # 8 тестов × 4 профиля (tap, landscape, checkout)
 │   ├── README.md
 │   └── artifacts/                   # mobile-test-data.json, два лога прогонов
+├── 13_Evidence/
+│   ├── capture_evidence.py          # Съёмка реальных скринов 1920×1080 + 390×844
+│   ├── README.md
+│   └── artifacts/                   # 9 PNG + capture-manifest.json
 ├── Reports/
-│   ├── Test_Summary_Report.md       # Итоги прогонов, метрики, Go/No-Go
+│   ├── Test_Summary_Report.md       # Итоги прогонов, метрики, Go с условиями
 │   ├── Defect_Analysis.md           # Распределение дефектов и приоритизация
-│   └── Traceability_Matrix.md       # Требования ↔ тесты ↔ баги ↔ автотесты ↔ SQL
+│   ├── Traceability_Matrix.md       # Требования ↔ тесты ↔ баги ↔ автотесты ↔ SQL
+│   ├── Working_Process.md           # Требования, команда, жизненный цикл бага
+│   ├── generate_dashboard.py        # Сбор метрик из логов
+│   ├── dashboard.html               # Живой дашборд с галереей скриншотов
+│   └── dashboard-data.json          # Машиночитаемые метрики
 ├── .github/workflows/
 │   └── automation-ci.yml            # 5 джобов: UI, API, SQL, accessibility, mobile
 ├── LICENSE                          # MIT
@@ -133,7 +142,7 @@ QA-Portfolio/
 - Тест-план с критериями входа/выхода и **7 методов тест-дизайна** с практическими примерами.
 
 ### Баг-репорты
-- **10 зарегистрированных находок**: 8 открытых дефектов и 2 закрытые как **Not a Bug** (ALT-атрибуты и перекрытие на 390 px — обе гипотезы опровергнуты инструментами).
+- **10 зарегистрированных находок**: 6 открытых (1 Major, 5 Minor) и 4 закрытые как **Not a Bug** — сумма в корзине, валидация логина, ALT-атрибуты и перекрытие на 390 px. Все четыре гипотезы опровергнуты замерами и скриншотами.
 - Для каждого — окружение, шаги, фактический/ожидаемый результат, воспроизводимость и workaround.
 - Матрица **Severity × Priority**, аналитика дефектов и шаблон нового бага.
 
@@ -157,7 +166,7 @@ QA-Portfolio/
 ### Логи и производительность
 - 30+ KQL-запросов: поиск 5xx, медленные запросы, трейсинг по `trace.id`, всплески 401.
 - Разбор инцидента: временная шкала, каскадный отказ `payments → orders → gateway`, гипотеза и 9 рекомендаций.
-- Locust: реальный прогон 10 ВП / 30 с — 117 запросов, 0 отказов, p95 500 мс; HTML-отчёт в `artifacts/`.
+- Locust: реальный прогон 10 ВП / 30 с — 123 запроса, 0 отказов, p95 500 мс, 4.23 req/s; HTML-отчёт в `artifacts/`.
 
 ### BDD, эксплоратив и данные
 - 3 Gherkin-фичи (`login`, `cart`, `checkout`) с `Scenario Outline` и тегом `@known-bug`, связанные с автотестами.
@@ -169,9 +178,13 @@ QA-Portfolio/
 - Мобильные: 5 профилей устройств, 4 реально прогонялись; тап-сценарии, смена ориентации, полный чекаут на мобиле.
 - Найден **BUG-010** (тач-цели 20 / 34 / 41 px вместо 44), а подозрение на перекрытие (**BUG-007**) опровергнуто замерами и закрыто как Not a Bug.
 - 12 xfail в мобильных тестах — это не «скрытые падения»: у каждого указан BUG-010, и после исправления pytest даст XPASS.
-- `Reports/Test_Summary_Report.md` — метрики прогонов и вердикт **No-Go** с обоснованием.
+- **9 настоящих скриншотов** в 1920×1080 и 390×844: логин, каталог, корзина, обзор заказа с корректным итогом $10.79, принятый индекс `abc`, замер тач-цели 20×20 px.
+- `Reports/dashboard.html` сам собирает метрики из логов и показывает галерею доказательств.
+- `Reports/Test_Summary_Report.md` — метрики прогонов и вердикт **Go с условиями** с обоснованием.
 - `Reports/Defect_Analysis.md` — распределение дефектов, приоритизация исправлений.
-- `Reports/Traceability_Matrix.md` — требования ↔ тест-кейсы ↔ баги ↔ автотесты ↔ API ↔ SQL, плюс 4 честно описанных пробела покрытия.
+- `Reports/Traceability_Matrix.md` — требования ↔ тест-кейсы ↔ баги ↔ автотесты ↔ API ↔ SQL, плюс 5 честно описанных пробелов покрытия.
+- `Reports/Working_Process.md` — как я работаю с требованиями, разработчиком и дефектами.
+- `Reports/dashboard.html` — живой дашборд, который сам считает метрики из логов (`generate_dashboard.py`).
 
 ### Реальные прогоны
 
@@ -180,7 +193,7 @@ QA-Portfolio/
 | Pytest | `pytest-first-run.log` — 4 failed, 22 passed | `pytest-run.log` — 26 passed |
 | Newman | `newman-first-run.log` — 5 failed, 31 assertion | `newman-run.log` — 0 failed, 32 assertion |
 | SQL | — | `query-results.log` — 26 запросов без ошибок |
-| Locust | — | 117 запросов, 0 отказов, p95 500 мс |
+| Locust | — | 123 запроса, 0 отказов, p95 500 мс |
 | axe-core | — | 0 violations на 2 страницах |
 | Генератор данных | — | 10 клиентов, 10 товаров, 5 броней |
 | Мобильные тесты | `mobile-first-run.log` — 4 failed, 20 passed | `mobile-run.log` — 20 passed, 12 xfailed |
@@ -233,6 +246,12 @@ python generate_data.py
 cd ../12_Mobile_Testing
 python generate_mobile_data.py
 python -m pytest
+
+# 9. Скриншоты-доказательства и живой дашборд
+cd ../13_Evidence
+python capture_evidence.py
+cd ../Reports
+python generate_dashboard.py
 ```
 
 ---
@@ -255,7 +274,8 @@ python -m pytest
 | Эксплоративных сессий | 1 |
 | Сгенерированных записей данных | 25 |
 | Страниц в axe-аудите | 2 |
-| Отчётов в `Reports/` | 3 |
+| Отчётов в `Reports/` | 5 |
+| Скриншотов-доказательств | 9 |
 | Мобильных профилей | 5 |
 | Мобильных тестовых случаев | 32 (8 × 4 профиля) |
 | Джоб в GitHub Actions | 5 |

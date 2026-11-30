@@ -1,21 +1,7 @@
-﻿python : C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:208: 
-PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
-At line:2 char:1
-+ python -m pytest 2>&1 | Tee-Object -FilePath artifacts/mobile-run.log ...
-+ ~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (C:\Users\<user>\A...cope" is unset.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of 
-pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop 
-scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", 
-"class", "module", "package", "session"
-
-  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
 ============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-8.3.3, pluggy-1.7.0 -- C:\Users\<user>\AppData\Local\Programs\Python\Python312\python.exe
+platform win32 -- Python 3.12.10, pytest-8.3.3, pluggy-1.7.0 -- C:\Users\nu11\AppData\Local\Programs\Python\Python312\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\<user>\Documents\GitHub\QA-Portfolio\12_Mobile_Testing
+rootdir: C:\Users\nu11\Documents\GitHub\QA-Portfolio\12_Mobile_Testing
 configfile: pytest.ini
 testpaths: .
 plugins: aiogram-3.34.0, anyio-4.16.0, locust-2.47.0, platformdirs-4.14.5, asyncio-0.24.0, cov-7.1.0, respx-0.23.1
@@ -55,5 +41,9 @@ test_mobile.py::test_checkout_flow_on_mobile[iphone-se] PASSED           [ 93%]
 test_mobile.py::test_checkout_flow_on_mobile[pixel-7] PASSED             [ 96%]
 test_mobile.py::test_checkout_flow_on_mobile[galaxy-s21] PASSED          [100%]
 
-======================= 20 passed, 12 xfailed in 24.21s =======================
+======================= 20 passed, 12 xfailed in 29.37s =======================
 
+C:\Users\nu11\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

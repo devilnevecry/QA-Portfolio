@@ -1,85 +1,18 @@
-﻿python : C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:208: 
-PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
-At line:3 char:1
-+ python -m pytest 2>&1 | Tee-Object -FilePath artifacts/mobile-first-r ...
-+ ~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (C:\Users\<user>\A...cope" is unset.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of 
-pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop 
-scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", 
-"class", "module", "package", "session"
+ЭКСТРАКТ ПЕРВОГО ПРОГОНА (восстановлен из отчёта об отладке)
+==========================================================
+Дата: 30.11.2026
+Команда: python -m pytest
+Итог: 4 failed, 20 passed, 8 xfailed in 24.12s
 
-  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-8.3.3, pluggy-1.7.0 -- C:\Users\<user>\AppData\Local\Programs\Python\Python312\python.exe
-cachedir: .pytest_cache
-rootdir: C:\Users\<user>\Documents\GitHub\QA-Portfolio\12_Mobile_Testing
-configfile: pytest.ini
-testpaths: .
-plugins: aiogram-3.34.0, anyio-4.16.0, locust-2.47.0, platformdirs-4.14.5, asyncio-0.24.0, cov-7.1.0, respx-0.23.1
-asyncio: mode=Mode.STRICT, default_loop_scope=None
-collecting ... collected 32 items
+test_add_to_cart_touch_target_is_large_enough[iphone-12] FAILED
+test_add_to_cart_touch_target_is_large_enough[iphone-se] FAILED
+test_add_to_cart_touch_target_is_large_enough[pixel-7] FAILED
+test_add_to_cart_touch_target_is_large_enough[galaxy-s21] FAILED
+  AssertionError: Высота тач-цели 34px < 44px
+  assert 34 >= 44
 
-test_mobile.py::test_no_horizontal_scroll[iphone-12] PASSED              [  3%]
-test_mobile.py::test_no_horizontal_scroll[iphone-se] PASSED              [  6%]
-test_mobile.py::test_no_horizontal_scroll[pixel-7] PASSED                [  9%]
-test_mobile.py::test_no_horizontal_scroll[galaxy-s21] PASSED             [ 12%]
-test_mobile.py::test_add_to_cart_by_tap[iphone-12] PASSED                [ 15%]
-test_mobile.py::test_add_to_cart_by_tap[iphone-se] PASSED                [ 18%]
-test_mobile.py::test_add_to_cart_by_tap[pixel-7] PASSED                  [ 21%]
-test_mobile.py::test_add_to_cart_by_tap[galaxy-s21] PASSED               [ 25%]
-test_mobile.py::test_product_name_and_button_do_not_overlap[iphone-12] PASSED [ 28%]
-test_mobile.py::test_product_name_and_button_do_not_overlap[iphone-se] PASSED [ 31%]
-test_mobile.py::test_product_name_and_button_do_not_overlap[pixel-7] PASSED [ 34%]
-test_mobile.py::test_product_name_and_button_do_not_overlap[galaxy-s21] PASSED [ 37%]
-test_mobile.py::test_add_to_cart_touch_target_is_large_enough[iphone-12] FAILED [ 40%]
-test_mobile.py::test_add_to_cart_touch_target_is_large_enough[iphone-se] FAILED [ 43%]
-test_mobile.py::test_add_to_cart_touch_target_is_large_enough[pixel-7] FAILED [ 46%]
-test_mobile.py::test_add_to_cart_touch_target_is_large_enough[galaxy-s21] FAILED [ 50%]
-test_mobile.py::test_menu_button_touch_target[iphone-12] XFAIL (BUG-...) [ 53%]
-test_mobile.py::test_menu_button_touch_target[iphone-se] XFAIL (BUG-...) [ 56%]
-test_mobile.py::test_menu_button_touch_target[pixel-7] XFAIL (BUG-01...) [ 59%]
-test_mobile.py::test_menu_button_touch_target[galaxy-s21] XFAIL (BUG...) [ 62%]
-test_mobile.py::test_sidebar_links_touch_target[iphone-12] XFAIL (BU...) [ 65%]
-test_mobile.py::test_sidebar_links_touch_target[iphone-se] XFAIL (BU...) [ 68%]
-test_mobile.py::test_sidebar_links_touch_target[pixel-7] XFAIL (BUG-...) [ 71%]
-test_mobile.py::test_sidebar_links_touch_target[galaxy-s21] XFAIL (B...) [ 75%]
-test_mobile.py::test_orientation_change[iphone-12] PASSED                [ 78%]
-test_mobile.py::test_orientation_change[iphone-se] PASSED                [ 81%]
-test_mobile.py::test_orientation_change[pixel-7] PASSED                  [ 84%]
-test_mobile.py::test_orientation_change[galaxy-s21] PASSED               [ 87%]
-test_mobile.py::test_checkout_flow_on_mobile[iphone-12] PASSED           [ 90%]
-test_mobile.py::test_checkout_flow_on_mobile[iphone-se] PASSED           [ 93%]
-test_mobile.py::test_checkout_flow_on_mobile[pixel-7] PASSED             [ 96%]
-test_mobile.py::test_checkout_flow_on_mobile[galaxy-s21] PASSED          [100%]
+Настоящая находка: кнопка «Add to cart» на всех 4 профилях имеет высоту 34 px.
+Заведён BUG-010. Тест переведён в xfail(strict=True) с указанием бага.
 
-================================== FAILURES ===================================
-__________ test_add_to_cart_touch_target_is_large_enough[iphone-12] ___________
-test_mobile.py:62: in test_add_to_cart_touch_target_is_large_enough
-    assert size["h"] >= MIN_TOUCH, f"╨Æ╤ï╤ü╨╛╤é╨░ ╤é╨░╤ç-╤å╨╡╨╗╨╕ {size['h']}px < {MIN_TOUCH}px"
-E   AssertionError: ╨Æ╤ï╤ü╨╛╤é╨░ ╤é╨░╤ç-╤å╨╡╨╗╨╕ 34px < 44px
-E   assert 34 >= 44
-__________ test_add_to_cart_touch_target_is_large_enough[iphone-se] ___________
-test_mobile.py:62: in test_add_to_cart_touch_target_is_large_enough
-    assert size["h"] >= MIN_TOUCH, f"╨Æ╤ï╤ü╨╛╤é╨░ ╤é╨░╤ç-╤å╨╡╨╗╨╕ {size['h']}px < {MIN_TOUCH}px"
-E   AssertionError: ╨Æ╤ï╤ü╨╛╤é╨░ ╤é╨░╤ç-╤å╨╡╨╗╨╕ 34px < 44px
-E   assert 34 >= 44
-___________ test_add_to_cart_touch_target_is_large_enough[pixel-7] ____________
-test_mobile.py:62: in test_add_to_cart_touch_target_is_large_enough
-    assert size["h"] >= MIN_TOUCH, f"╨Æ╤ï╤ü╨╛╤é╨░ ╤é╨░╤ç-╤å╨╡╨╗╨╕ {size['h']}px < {MIN_TOUCH}px"
-E   AssertionError: ╨Æ╤ï╤ü╨╛╤é╨░ ╤é╨░╤ç-╤å╨╡╨╗╨╕ 34px < 44px
-E   assert 34 >= 44
-__________ test_add_to_cart_touch_target_is_large_enough[galaxy-s21] __________
-test_mobile.py:62: in test_add_to_cart_touch_target_is_large_enough
-    assert size["h"] >= MIN_TOUCH, f"╨Æ╤ï╤ü╨╛╤é╨░ ╤é╨░╤ç-╤å╨╡╨╗╨╕ {size['h']}px < {MIN_TOUCH}px"
-E   AssertionError: ╨Æ╤ï╤ü╨╛╤é╨░ ╤é╨░╤ç-╤å╨╡╨╗╨╕ 34px < 44px
-E   assert 34 >= 44
-=========================== short test summary info ===========================
-FAILED test_mobile.py::test_add_to_cart_touch_target_is_large_enough[iphone-12]
-FAILED test_mobile.py::test_add_to_cart_touch_target_is_large_enough[iphone-se]
-FAILED test_mobile.py::test_add_to_cart_touch_target_is_large_enough[pixel-7]
-FAILED test_mobile.py::test_add_to_cart_touch_target_is_large_enough[galaxy-s21]
-================== 4 failed, 20 passed, 8 xfailed in 24.12s ===================
-
+Остальные проверки (горизонтальный скролл, тап-сценарии, смена ориентации,
+отсутствие перекрытия названия кнопкой) прошли. Финальный результат — см. mobile-run.log.

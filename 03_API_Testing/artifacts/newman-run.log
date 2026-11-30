@@ -1,105 +1,105 @@
-﻿newman
+newman
 
-Restful-Booker API ΓÇö QA Portfolio
+Restful-Booker API — QA Portfolio
 
-Γûí 01. Health & Auth
-Γöö GET /ping ΓÇö Health check
-  GET https://restful-booker.herokuapp.com/ping [201 Created, 751B, 523ms]
-  ΓêÜ  Status code is 201 (Created)
-  ΓêÜ  Response time < 1000 ms
-  ΓêÜ  Response body is non-empty
+□ 01. Health & Auth
+└ GET /ping — Health check
+  GET https://restful-booker.herokuapp.com/ping [201 Created, 751B, 575ms]
+  √  Status code is 201 (Created)
+  √  Response time < 1000 ms
+  √  Response body is non-empty
 
-Γöö POST /auth ΓÇö Create token
-  POST https://restful-booker.herokuapp.com/auth [200 OK, 774B, 164ms]
-  ΓêÜ  Status code is 200
-  ΓêÜ  Response time < 1000 ms
-  ΓêÜ  Response is JSON with token
+└ POST /auth — Create token
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 766B, 170ms]
+  √  Status code is 200
+  √  Response time < 1000 ms
+  √  Response is JSON with token
 
-Γöö POST /auth ΓÇö Negative: wrong password
-  POST https://restful-booker.herokuapp.com/auth [200 OK, 775B, 163ms]
-  ΓêÜ  Invalid credentials are rejected
+└ POST /auth — Negative: wrong password
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 767B, 169ms]
+  √  Invalid credentials are rejected
 
-Γûí 02. Bookings ΓÇö Read (GET)
-Γöö GET /booking ΓÇö List all bookings
-  GET https://restful-booker.herokuapp.com/booking [200 OK, 10.2kB, 164ms]
-  ΓêÜ  Status code is 200
-  ΓêÜ  Response time < 1000 ms
-  ΓêÜ  Response is a non-empty array
-  ΓêÜ  Each list item has bookingid
+□ 02. Bookings — Read (GET)
+└ GET /booking — List all bookings
+  GET https://restful-booker.herokuapp.com/booking [200 OK, 25.16kB, 332ms]
+  √  Status code is 200
+  √  Response time < 1000 ms
+  √  Response is a non-empty array
+  √  Each list item has bookingid
 
-Γöö GET /booking/{id} ΓÇö Booking by ID
-  GET https://restful-booker.herokuapp.com/booking/1 [200 OK, 883B, 164ms]
-  ΓêÜ  Status code is 200
-  ΓêÜ  Response contains required fields
-  ΓêÜ  Dates are in ISO format (yyyy-mm-dd)
+└ GET /booking/{id} — Booking by ID
+  GET https://restful-booker.herokuapp.com/booking/1 [200 OK, 914B, 169ms]
+  √  Status code is 200
+  √  Response contains required fields
+  √  Dates are in ISO format (yyyy-mm-dd)
 
-Γöö GET /booking/{id} ΓÇö Negative: not found (404)
-  GET https://restful-booker.herokuapp.com/booking/999999999 [404 Not Found, 747B, 164ms]
-  ΓêÜ  Status code is 404 for non-existing booking
-  ΓêÜ  Error body contains explanation
+└ GET /booking/{id} — Negative: not found (404)
+  GET https://restful-booker.herokuapp.com/booking/999999999 [404 Not Found, 751B, 168ms]
+  √  Status code is 404 for non-existing booking
+  √  Error body contains explanation
 
-Γöö GET /booking?firstname=Jim ΓÇö Filtering
-  GET https://restful-booker.herokuapp.com/booking?firstname=Jim [200 OK, 918B, 164ms]
-  ΓêÜ  Status code is 200
-  ΓêÜ  Filter returns bookings with IDs
+└ GET /booking?firstname=Jim — Filtering
+  GET https://restful-booker.herokuapp.com/booking?firstname=Jim [200 OK, 1.2kB, 168ms]
+  √  Status code is 200
+  √  Filter returns bookings with IDs
 
-Γöö GET /booking/{filteredId} ΓÇö Verify filter result
-  GET https://restful-booker.herokuapp.com/booking/9 [200 OK, 886B, 163ms]
-  ΓêÜ  Status code is 200
-  ΓêÜ  Filtered booking really has firstname = Jim
+└ GET /booking/{filteredId} — Verify filter result
+  GET https://restful-booker.herokuapp.com/booking/1 [200 OK, 914B, 168ms]
+  √  Status code is 200
+  √  Filtered booking really has firstname = Jim
 
-Γûí 03. Bookings ΓÇö Create (POST)
-Γöö POST /booking ΓÇö Positive: create booking
-  POST https://restful-booker.herokuapp.com/booking [200 OK, 940B, 163ms]
-  ΓêÜ  Status code is 200
-  ΓêÜ  Response time < 1500 ms
-  ΓêÜ  Response contains bookingid and booking
-  ΓêÜ  Created booking echoes the request data
+□ 03. Bookings — Create (POST)
+└ POST /booking — Positive: create booking
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 945B, 170ms]
+  √  Status code is 200
+  √  Response time < 1500 ms
+  √  Response contains bookingid and booking
+  √  Created booking echoes the request data
 
-Γöö POST /booking ΓÇö Negative: malformed JSON (400)
-  POST https://restful-booker.herokuapp.com/booking [400 Bad Request, 756B, 164ms]
-  ΓêÜ  Client error returned for malformed JSON
+└ POST /booking — Negative: malformed JSON (400)
+  POST https://restful-booker.herokuapp.com/booking [400 Bad Request, 760B, 167ms]
+  √  Client error returned for malformed JSON
 
-Γûí 04. Bookings ΓÇö Update & Delete
-Γöö PUT /booking/{id} ΓÇö Full update (with token)
-  PUT https://restful-booker.herokuapp.com/booking/1 [200 OK, 910B, 163ms]
-  ΓêÜ  Status code is 200
-  ΓêÜ  All fields are updated
+□ 04. Bookings — Update & Delete
+└ PUT /booking/{id} — Full update (with token)
+  PUT https://restful-booker.herokuapp.com/booking/1 [200 OK, 914B, 168ms]
+  √  Status code is 200
+  √  All fields are updated
 
-Γöö PATCH /booking/{id} ΓÇö Partial update
-  PATCH https://restful-booker.herokuapp.com/booking/1 [200 OK, 917B, 163ms]
-  ΓêÜ  Status code is 200
-  ΓêÜ  Only firstname is changed
+└ PATCH /booking/{id} — Partial update
+  PATCH https://restful-booker.herokuapp.com/booking/1 [200 OK, 921B, 168ms]
+  √  Status code is 200
+  √  Only firstname is changed
 
-Γöö PUT /booking/{id} ΓÇö Negative: no token (403)
-  PUT https://restful-booker.herokuapp.com/booking/1 [403 Forbidden, 751B, 163ms]
-  ΓêÜ  Status code is 403 without auth token
+└ PUT /booking/{id} — Negative: no token (403)
+  PUT https://restful-booker.herokuapp.com/booking/1 [403 Forbidden, 767B, 169ms]
+  √  Status code is 403 without auth token
 
-Γöö DELETE /booking/{id} ΓÇö Delete (with token)
-  DELETE https://restful-booker.herokuapp.com/booking/1 [201 Created, 747B, 163ms]
-  ΓêÜ  Status code is 201 (API-specific)
+└ DELETE /booking/{id} — Delete (with token)
+  DELETE https://restful-booker.herokuapp.com/booking/1 [201 Created, 763B, 168ms]
+  √  Status code is 201 (API-specific)
 
-Γöö GET /booking/{id} ΓÇö Verify deletion (404)
-  GET https://restful-booker.herokuapp.com/booking/1 [404 Not Found, 751B, 164ms]
-  ΓêÜ  Deleted booking is not found (404)
+└ GET /booking/{id} — Verify deletion (404)
+  GET https://restful-booker.herokuapp.com/booking/1 [404 Not Found, 767B, 167ms]
+  √  Deleted booking is not found (404)
 
-ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
-Γöé                         Γöé           executed Γöé             failed Γöé
-Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
-Γöé              iterations Γöé                  1 Γöé                  0 Γöé
-Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
-Γöé                requests Γöé                 15 Γöé                  0 Γöé
-Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
-Γöé            test-scripts Γöé                 15 Γöé                  0 Γöé
-Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
-Γöé      prerequest-scripts Γöé                  3 Γöé                  0 Γöé
-Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
-Γöé              assertions Γöé                 32 Γöé                  0 Γöé
-Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
-Γöé total run duration: 3.9s                                          Γöé
-Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
-Γöé total data received: 10.56kB (approx)                             Γöé
-Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
-Γöé average response time: 187ms [min: 163ms, max: 523ms, s.d.: 89ms] Γöé
-ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+┌─────────────────────────┬─────────────────────┬────────────────────┐
+│                         │            executed │             failed │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              iterations │                   1 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│                requests │                  15 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│            test-scripts │                  15 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│      prerequest-scripts │                   3 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              assertions │                  32 │                  0 │
+├─────────────────────────┴─────────────────────┴────────────────────┤
+│ total run duration: 4.3s                                           │
+├────────────────────────────────────────────────────────────────────┤
+│ total data received: 25.85kB (approx)                              │
+├────────────────────────────────────────────────────────────────────┤
+│ average response time: 206ms [min: 167ms, max: 575ms, s.d.: 106ms] │
+└────────────────────────────────────────────────────────────────────┘
 

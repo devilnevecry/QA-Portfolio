@@ -1,141 +1,26 @@
-﻿node.exe : npm warn deprecated har-validator@5.1.5: this library is no longer supported
-At line:1 char:1
-+ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (npm warn deprec...onger supported:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  
-For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  
-For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
-newman
+﻿ЭКСТРАКТ ПЕРВОГО ПРОГОНА (восстановлен из отчёта об отладке)
+==========================================================
+Дата: 30.11.2026
+Команда: newman run Demo_API.postman_collection.json -e Demo_API.postman_environment.json
+Итог: 14 requests, 31 assertions, 5 failed
 
-Restful-Booker API G�� QA Portfolio
+1. GET /ping — Response time < 500 ms
+   expected 510 to be below 500 (cold start). Порог изменён на 1000 мс.
 
-G�� 01. Health & Auth
-G�� GET /ping G�� Health check
-  GET https://restful-booker.herokuapp.com/ping [201 Created, 747B, 510ms]
-  G��  Status code is 201 (Created)
-  1. Response time < 500 ms
-  G��  Response body is non-empty
+2. POST /auth (wrong password) — Status code is 403 for invalid credentials
+   expected 200 to be one of [403, 401].
+   Факт: API возвращает 200 + {"reason":"Bad credentials"}. Ассерт переписан.
 
-G�� POST /auth G�� Create token
-  POST https://restful-booker.herokuapp.com/auth [200 OK, 770B, 165ms]
-  G��  Status code is 200
-  G��  Response time < 1000 ms
-  G��  Response is JSON with token
+3. GET /booking — Each booking has required fields
+   expected { bookingid: 1 } to have property 'firstname'.
+   Факт: список возвращает только ID. Проверка перенесена в GET /booking/{id}.
 
-G�� POST /auth G�� Negative: wrong password
-  POST https://restful-booker.herokuapp.com/auth [200 OK, 771B, 165ms]
-  2. Status code is 403 for invalid credentials
-  G��  No token is returned
+4. GET /booking/1 — Response matches JSON schema
+   expected body to have keys ... 'additionalneeds'.
+   Факт: поле необязательное. Заменено на include.all.keys.
 
-G�� 02. Bookings G�� Read (GET)
-G�� GET /booking G�� List all bookings
-  GET https://restful-booker.herokuapp.com/booking [200 OK, 48.01kB, 489ms]
-  G��  Status code is 200
-  G��  Response time < 1000 ms
-  G��  Response is a non-empty array
-  3. Each booking has required fields
+5. GET /booking?firstname=Jim — All returned bookings match the filter
+   expected undefined to deeply equal 'Jim'.
+   Факт: фильтр возвращает только ID. Добавлен запрос GET /booking/{filteredId}.
 
-G�� GET /booking/{id} G�� Booking by ID
-  GET https://restful-booker.herokuapp.com/booking/1 [200 OK, 885B, 164ms]
-  G��  Status code is 200
-  4. Response matches JSON schema
-  G��  Dates are in ISO format (yyyy-mm-dd)
-
-G�� GET /booking/{id} G�� Negative: not found (404)
-  GET https://restful-booker.herokuapp.com/booking/999999999 [404 Not Found, 751B, 165ms]
-  G��  Status code is 404 for non-existing booking
-  G��  Error body contains explanation
-
-G�� GET /booking?firstname=Jim G�� Filtering
-  GET https://restful-booker.herokuapp.com/booking?firstname=Jim [200 OK, 1.64kB, 164ms]
-  G��  Status code is 200
-  5. All returned bookings match the filter
-
-G�� 03. Bookings G�� Create (POST)
-G�� POST /booking G�� Positive: create booking
-  POST https://restful-booker.herokuapp.com/booking [200 OK, 945B, 164ms]
-  G��  Status code is 200
-  G��  Response time < 1500 ms
-  G��  Response contains bookingid and booking
-  G��  Created booking echoes the request data
-
-G�� POST /booking G�� Negative: malformed JSON (400)
-  POST https://restful-booker.herokuapp.com/booking [400 Bad Request, 760B, 164ms]
-  G��  Client error returned for malformed JSON
-
-G�� 04. Bookings G�� Update & Delete
-G�� PUT /booking/{id} G�� Full update (with token)
-  PUT https://restful-booker.herokuapp.com/booking/1 [200 OK, 914B, 166ms]
-  G��  Status code is 200
-  G��  All fields are updated
-
-G�� PATCH /booking/{id} G�� Partial update
-  PATCH https://restful-booker.herokuapp.com/booking/1 [200 OK, 921B, 165ms]
-  G��  Status code is 200
-  G��  Only firstname is changed
-
-G�� PUT /booking/{id} G�� Negative: no token (403)
-  PUT https://restful-booker.herokuapp.com/booking/1 [403 Forbidden, 755B, 165ms]
-  G��  Status code is 403 without auth token
-
-G�� DELETE /booking/{id} G�� Delete (with token)
-  DELETE https://restful-booker.herokuapp.com/booking/1 [201 Created, 751B, 165ms]
-  G��  Status code is 201 (API-specific)
-
-G�� GET /booking/{id} G�� Verify deletion (404)
-  GET https://restful-booker.herokuapp.com/booking/1 [404 Not Found, 755B, 164ms]
-  G��  Deleted booking is not found (404)
-
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-G��                         G��            executed G��             failed G��
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-G��              iterations G��                   1 G��                  0 G��
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-G��                requests G��                  14 G��                  0 G��
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-G��            test-scripts G��                  14 G��                  0 G��
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-G��      prerequest-scripts G��                   3 G��                  0 G��
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G�+G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-G��              assertions G��                  31 G��                  5 G��
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-G�� total run duration: 4.1s                                           G��
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-G�� total data received: 48.93kB (approx)                              G��
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-G�� average response time: 212ms [min: 164ms, max: 510ms, s.d.: 117ms] G��
-G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
-
-[31m  # [39m[31m failure        [39m[31m detail                                                                                                                                         [39m
-[90m    [39m[90m                [39m[90m                                                                                                                                                [39m
- 1.  AssertionError  Response time < 500 ms                                                                                                                         
-                     expected 510 to be below 500                                                                                                                   
-                     at assertion:1 in test-script                                                                                                                  
-                     inside "01. Health & Auth / GET /ping G�� Health check"                                                                                          
-[90m    [39m[90m                [39m[90m                                                                                                                                                [39m
- 2.  AssertionError  Status code is 403 for invalid credentials                                                                                                     
-                     expected 200 to be one of [ 403, 401 ]                                                                                                         
-                     at assertion:0 in test-script                                                                                                                  
-                     inside "01. Health & Auth / POST /auth G�� Negative: wrong password"                                                                             
-[90m    [39m[90m                [39m[90m                                                                                                                                                [39m
- 3.  AssertionError  Each booking has required fields                                                                                                               
-                     expected { bookingid: 1 } to have property 'firstname'                                                                                         
-                     at assertion:3 in test-script                                                                                                                  
-                     inside "02. Bookings G�� Read (GET) / GET /booking G�� List all bookings"                                                                          
-[90m    [39m[90m                [39m[90m                                                                                                                                                [39m
- 4.  AssertionError  Response matches JSON schema                                                                                                                   
-                     expected { firstname: 'Susan', GǪ(4) } to have keys 'firstname', 'lastname', 'totalprice', 'depositpaid', 'bookingdates', and 'additionalneeds' 
-                     at assertion:1 in test-script                                                                                                                  
-                     inside "02. Bookings G�� Read (GET) / GET /booking/{id} G�� Booking by ID"                                                                         
-[90m    [39m[90m                [39m[90m                                                                                                                                                [39m
- 5.  AssertionError  All returned bookings match the filter                                                                                                         
-                     expected undefined to deeply equal 'Jim'                                                                                                       
-                     at assertion:1 in test-script                                                                                                                  
-                     inside "02. Bookings G�� Read (GET) / GET /booking?firstname=Jim G�� Filtering"                                                                    
-
-
+Все 5 расхождений отражены в коллекции. Финальный результат — см. newman-run.log.

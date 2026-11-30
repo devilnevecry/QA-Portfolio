@@ -208,8 +208,8 @@ log.level : "ERROR" and @timestamp >= "2026-11-28T14:03:00"
 
 | Наблюдение в логах | Связанный дефект |
 | :--- | :--- |
-| 500 на checkout при 503 payments | [`BUG-001`](../02_Bug_Reports/Bug_Reports.md) — расхождение сумм/ошибка оформления |
-| Рост 401 на логине | `BUG-002` — неотображаемая валидация формы |
+| 500 на checkout при 503 payments | [`BUG-008`](../02_Bug_Reports/Bug_Reports.md) — медленный/нестабильный чекаут |
+| Рост 401 на логине | Независимый эпизод; `BUG-002` (скрытая валидация) закрыт как Not a Bug |
 | `latency_ms > 3000` у `performance_glitch_user` | `BUG-008` — медленный чекаут |
 
 Полный разбор инцидента: [`Log_Analysis_Report.md`](./Log_Analysis_Report.md).

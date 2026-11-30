@@ -70,5 +70,5 @@ Appium описана в `Appium_Capabilities.md` как следующий ша
 ## 8. Результат
 
 Первый прогон: **4 failed / 20 passed / 8 xfailed** — нашёл BUG-010.
-После перевода найденного расхождения в ожидаемый `xfail`: **20 passed / 12 xfailed**.
+После перевода найденного расхождения в ожидаемый `xfail`: **20 passed / 12 xfailed in 29.37s**.
 Логи: `artifacts/mobile-first-run.log`, `artifacts/mobile-run.log`.

@@ -94,7 +94,7 @@ tests/test_checkout.py::test_total_calculation PASSED
 tests/test_inventory.py::test_sort_by_price_low_to_high PASSED
 tests/test_login.py::test_login_validation_matrix[case-sensitive-password] PASSED
 ...
-26 passed in 21.12s
+26 passed in 22.50s
 ```
 
 ## CI/CD
