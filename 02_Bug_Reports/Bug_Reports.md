@@ -51,7 +51,7 @@
 | **Affects Version/s** | 1.0.0 |
 | **Component** | Cart / Checkout |
 | **Labels** | `regression`, `calculation`, `cart` |
-| **Reporter** | devilnevecry |
+| **Reporter** | QA Engineer |
 | **Assignee** | Dev Team |
 | **Created / Updated** | 30.11.2026 |
 
@@ -86,10 +86,6 @@
 **Workaround:**
 - Обновить страницу (F5) после удаления товара — сумма пересчитывается.
 
-**Attachments:**
-- `evidence/BUG-001_cart_total_after_remove.png`
-- `evidence/BUG-001_repro.mp4`
-
 **Связанные тест-кейсы:** TC-07, TC-12.
 
 ---
@@ -107,7 +103,7 @@
 | **Component** | Authorization |
 | **Labels** | `validation`, `login`, `ux` |
 | **Environment** | Chrome 120 / Windows 11 / Firefox 121 / macOS 14 |
-| **Reporter** | devilnevecry |
+| **Reporter** | QA Engineer |
 
 **Steps to Reproduce:**
 1. Открыть https://www.saucedemo.com.
@@ -125,8 +121,6 @@
 - При заполненном логине и пустом пароле сообщение «Password is required» отображается корректно.
 
 **Workaround:** Ввести и удалить символ в поле логина, затем нажать Login повторно.
-
-**Attachments:** `evidence/BUG-002_empty_login.gif`
 
 **Связанные тест-кейсы:** TC-04.
 
@@ -157,8 +151,6 @@
 
 **Workaround:** Использовать `standard_user` для основных сценариев.
 
-**Attachments:** `evidence/BUG-003_duplicated_products.png`
-
 ---
 
 ## BUG-004 | [Minor / Low] Некорректные изображения товаров (`problem_user`)
@@ -188,8 +180,6 @@
 
 **Found by:** Exploratory testing (см. `Test_Design_Techniques.md`, эвристика «Data/Function»).
 
-**Attachments:** `evidence/BUG-004_images_mismatch.png`
-
 ---
 
 ## BUG-005 | [Minor / Low] Сортировка по цене не работает (`problem_user`)
@@ -217,8 +207,6 @@
 - Порядок цен не соответствует выбранной сортировке.
 
 **Workaround:** Проверять сортировку под `standard_user`.
-
-**Attachments:** `evidence/BUG-005_sorting.png`
 
 ---
 
@@ -254,8 +242,6 @@
 
 **Workaround:** Нет (валидация на клиенте отсутствует).
 
-**Attachments:** `evidence/BUG-006_postal_code.png`
-
 **Связанные тест-кейсы:** TC-11.
 
 ---
@@ -286,8 +272,6 @@
 - В горизонтальном скролле нет необходимости, но клик по тексту иногда попадает по кнопке.
 
 **Workaround:** Увеличить вьюпорт до ≥ 430 px или использовать desktop-версию.
-
-**Attachments:** `evidence/BUG-007_mobile_overlap.png`
 
 **Связанные тест-кейсы:** TC-14.
 
@@ -322,8 +306,6 @@
 - Для обычных пользователей время < 1 сек.
 - Рекомендация: добавить спиннер и обработать таймаут на клиенте.
 
-**Attachments:** `evidence/BUG-008_timing.png`
-
 ---
 
 ## BUG-009 | [Trivial / Low] Отсутствует ALT-атрибут у изображений товаров
@@ -353,8 +335,6 @@
 **Impact:** Нарушение WCAG 2.1 AA (1.1.1 Non-text Content).
 
 **Recommendation:** Добавить `alt="{название товара}"` для всех изображений каталога.
-
-**Attachments:** `evidence/BUG-009_alt.png`
 
 ---
 

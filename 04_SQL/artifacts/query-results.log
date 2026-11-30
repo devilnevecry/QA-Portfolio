@@ -1,0 +1,214 @@
+﻿schema.sql: ╤é╨░╨▒╨╗╨╕╤å╤ï ╤ü╨╛╨╖╨┤╨░╨╜╤ï, ╤é╨╡╤ü╤é╨╛╨▓╤ï╨╡ ╨┤╨░╨╜╨╜╤ï╨╡ ╨╖╨░╨│╤Ç╤â╨╢╨╡╨╜╤ï
+
+--- query 01 ---
+SELECT id, sku, name, price, stock_qty FROM products WHERE is_active = 1 ORDER BY name
+columns: ['id', 'sku', 'name', 'price', 'stock_qty']
+rows: 9
+   (8, 'SKU-008', 'Desk Lamp', 19.99, 6)
+   (1, 'SKU-001', 'Sauce Labs Backpack', 29.99, 10)
+   (2, 'SKU-002', 'Sauce Labs Bike Light', 9.99, 25)
+   (3, 'SKU-003', 'Sauce Labs Bolt T-Shirt', 15.99, 0)
+   (4, 'SKU-004', 'Sauce Labs Fleece Jacket', 49.99, 8)
+   (5, 'SKU-005', 'Sauce Labs Onesie', 7.99, 30)
+   (6, 'SKU-006', 'Test.allTheThings() T-Shirt', 15.99, 12)
+   (9, 'SKU-009', 'USB Cable', 4.99, 100)
+   (7, 'SKU-007', 'Wireless Mouse', 24.5, 15)
+
+--- query 02 ---
+SELECT id, name, price FROM products WHERE price < 0
+columns: ['id', 'name', 'price']
+rows: 0
+
+--- query 03 ---
+SELECT id, sku, name, stock_qty, is_active FROM products WHERE stock_qty = 0 AND is_active = 1
+columns: ['id', 'sku', 'name', 'stock_qty', 'is_active']
+rows: 1
+   (3, 'SKU-003', 'Sauce Labs Bolt T-Shirt', 0, 1)
+
+--- query 04 ---
+SELECT o.id AS order_id, c.full_name AS customer, c.email, o.status AS order_status, p.status AS payment_status, p.amount AS paid_amount, o.total_amount AS order_amount FROM orders...
+columns: ['order_id', 'customer', 'email', 'order_status', 'payment_status', 'paid_amount', 'order_amount']
+rows: 10
+   (1, 'Ivan Petrov', 'ivan@example.com', 'paid', 'success', 29.99, 29.99)
+   (2, 'Anna Smith', 'anna@example.com', 'shipped', 'success', 39.98, 39.98)
+   (3, 'Petr Ivanov', 'petr@example.com', 'new', None, None, 7.99)
+   (4, 'Maria Volkova', 'maria@example.com', 'paid', 'success', 100, 100)
+   (5, 'Ivan Petrov', 'ivan@example.com', 'cancelled', 'success', 19.99, 19.99)
+   (6, 'Nikita Orlov', 'nikita@example.com', 'paid', 'success', 70.97, 70.97)
+   (7, 'Olga Smirnova', 'olga@example.com', 'paid', 'success', 24.5, 24.5)
+   (8, 'Anna Smith', 'anna@example.com', 'new', None, None, 12)
+   (9, 'Petr Ivanov', 'petr@example.com', 'refunded', 'refunded', 19.99, 19.99)
+   (10, 'Olga Smirnova', 'olga@example.com', 'paid', None, None, 9.99)
+
+--- query 05 ---
+SELECT o.id AS order_id, o.status, pr.sku, pr.name AS product_name, oi.qty, oi.unit_price, oi.qty * oi.unit_price AS line_total, cat.name AS category FROM orders o JOIN order_items...
+columns: ['order_id', 'status', 'sku', 'product_name', 'qty', 'unit_price', 'line_total', 'category']
+rows: 12
+   (1, 'paid', 'SKU-001', 'Sauce Labs Backpack', 1, 29.99, 29.99, 'Accessories')
+   (2, 'shipped', 'SKU-001', 'Sauce Labs Backpack', 1, 29.99, 29.99, 'Accessories')
+   (2, 'shipped', 'SKU-002', 'Sauce Labs Bike Light', 1, 9.99, 9.99, 'Accessories')
+   (3, 'new', 'SKU-005', 'Sauce Labs Onesie', 1, 7.99, 7.99, 'Accessories')
+   (4, 'paid', 'SKU-003', 'Sauce Labs Bolt T-Shirt', 1, 15.99, 15.99, 'Accessories')
+   (5, 'cancelled', 'SKU-008', 'Desk Lamp', 1, 19.99, 19.99, 'Home')
+   (6, 'paid', 'SKU-004', 'Sauce Labs Fleece Jacket', 1, 49.99, 49.99, 'Accessories')
+   (6, 'paid', 'SKU-006', 'Test.allTheThings() T-Shirt', 1, 15.99, 15.99, 'Accessories')
+   (6, 'paid', 'SKU-009', 'USB Cable', 1, 4.99, 4.99, 'Accessories')
+   (7, 'paid', 'SKU-007', 'Wireless Mouse', 1, 24.5, 24.5, 'Electronics')
+   (9, 'refunded', 'SKU-008', 'Desk Lamp', 1, 19.99, 19.99, 'Home')
+   (10, 'paid', 'SKU-002', 'Sauce Labs Bike Light', 1, 9.99, 9.99, 'Accessories')
+
+--- query 06 ---
+SELECT o.id, o.status, o.total_amount, o.created_at FROM orders o LEFT JOIN payments p ON p.order_id = o.id WHERE p.id IS NULL AND o.status NOT IN ('new', 'cancelled') ORDER BY o.i...
+columns: ['id', 'status', 'total_amount', 'created_at']
+rows: 1
+   (10, 'paid', 9.99, '2026-01-14 16:00:00')
+
+--- query 07 ---
+SELECT cat.name AS category, COUNT(DISTINCT o.id) AS orders_count, SUM(oi.qty) AS units_sold, ROUND(SUM(oi.qty * oi.unit_price), 2) AS revenue FROM order_items oi JOIN orders o ON ...
+columns: ['category', 'orders_count', 'units_sold', 'revenue']
+rows: 1
+   ('Accessories', 5, 8, 166.92)
+
+--- query 08 ---
+SELECT pr.name, ROUND(AVG(r.rating), 2) AS avg_rating, COUNT(r.id) AS reviews_count FROM reviews r JOIN products pr ON pr.id = r.product_id GROUP BY pr.id, pr.name HAVING AVG(r.rat...
+columns: ['name', 'avg_rating', 'reviews_count']
+rows: 2
+   ('Sauce Labs Bolt T-Shirt', 1.0, 1)
+   ('Sauce Labs Fleece Jacket', 2.0, 1)
+
+--- query 09 ---
+SELECT o.id, o.total_amount, SUM(p.amount) AS paid_sum FROM orders o JOIN payments p ON p.order_id = o.id GROUP BY o.id, o.total_amount HAVING ABS(SUM(p.amount) - o.total_amount) >...
+columns: ['id', 'total_amount', 'paid_sum']
+rows: 0
+
+--- query 10 ---
+SELECT id, sku, name, stock_qty FROM products WHERE id NOT IN (SELECT DISTINCT product_id FROM order_items) ORDER BY name
+columns: ['id', 'sku', 'name', 'stock_qty']
+rows: 1
+   (10, 'SKU-010', 'Old Product', 0)
+
+--- query 11 ---
+SELECT id, full_name, email FROM customers WHERE id IN ( SELECT customer_id FROM orders WHERE status = 'cancelled' )
+columns: ['id', 'full_name', 'email']
+rows: 1
+   (1, 'Ivan Petrov', 'ivan@example.com')
+
+--- query 12 ---
+SELECT o.id, o.total_amount, ROUND( 100.0 * o.total_amount / (SELECT SUM(total_amount) FROM orders), 2 ) AS share_pct FROM orders o WHERE o.status = 'paid' ORDER BY share_pct DESC
+columns: ['id', 'total_amount', 'share_pct']
+rows: 5
+   (4, 100, 29.82)
+   (6, 70.97, 21.16)
+   (1, 29.99, 8.94)
+   (7, 24.5, 7.3)
+   (10, 9.99, 2.98)
+
+--- query 13 ---
+SELECT o.id, o.status, o.total_amount FROM orders o WHERE NOT EXISTS ( SELECT 1 FROM order_items oi WHERE oi.order_id = o.id )
+columns: ['id', 'status', 'total_amount']
+rows: 1
+   (8, 'new', 12)
+
+--- query 14 ---
+SELECT * FROM ( SELECT o.id, c.full_name, o.status, o.total_amount, o.created_at, ROW_NUMBER() OVER ( PARTITION BY o.customer_id ORDER BY o.created_at DESC ) AS rn FROM orders o JO...
+columns: ['id', 'full_name', 'status', 'total_amount', 'created_at', 'rn']
+rows: 6
+   (8, 'Anna Smith', 'new', 12, '2026-01-12 10:05:00', 1)
+   (5, 'Ivan Petrov', 'cancelled', 19.99, '2026-01-09 15:10:00', 1)
+   (4, 'Maria Volkova', 'paid', 100, '2026-01-08 13:40:00', 1)
+   (6, 'Nikita Orlov', 'paid', 70.97, '2026-01-10 17:25:00', 1)
+   (10, 'Olga Smirnova', 'paid', 9.99, '2026-01-14 16:00:00', 1)
+   (9, 'Petr Ivanov', 'refunded', 19.99, '2026-01-13 14:30:00', 1)
+
+--- query 15 ---
+SELECT pr.name, SUM(oi.qty * oi.unit_price) AS revenue, RANK() OVER (ORDER BY SUM(oi.qty * oi.unit_price) DESC) AS rank_with_gaps, DENSE_RANK() OVER (ORDER BY SUM(oi.qty * oi.unit_...
+columns: ['name', 'revenue', 'rank_with_gaps', 'dense_rank']
+rows: 9
+   ('Sauce Labs Backpack', 59.98, 1, 1)
+   ('Sauce Labs Fleece Jacket', 49.99, 2, 2)
+   ('Desk Lamp', 39.98, 3, 3)
+   ('Wireless Mouse', 24.5, 4, 4)
+   ('Sauce Labs Bike Light', 19.98, 5, 5)
+   ('Sauce Labs Bolt T-Shirt', 15.99, 6, 6)
+   ('Test.allTheThings() T-Shirt', 15.99, 6, 6)
+   ('Sauce Labs Onesie', 7.99, 8, 7)
+   ('USB Cable', 4.99, 9, 8)
+
+--- query 16 ---
+SELECT DATE(created_at) AS order_date, total_amount, SUM(total_amount) OVER ( ORDER BY created_at ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW ) AS running_total FROM orders WH...
+columns: ['order_date', 'total_amount', 'running_total']
+rows: 6
+   ('2026-01-05', 29.99, 29.99)
+   ('2026-01-06', 39.98, 69.97)
+   ('2026-01-08', 100, 169.97)
+   ('2026-01-10', 70.97, 240.94)
+   ('2026-01-11', 24.5, 265.44)
+   ('2026-01-14', 9.99, 275.43)
+
+--- query 17 ---
+WITH customer_orders AS ( SELECT customer_id, COUNT(*) AS orders_count, AVG(total_amount) AS avg_amount, MAX(created_at) AS last_order_at FROM orders GROUP BY customer_id ) SELECT ...
+columns: ['full_name', 'email', 'orders_count', 'avg_amount', 'last_order_at']
+rows: 4
+   ('Anna Smith', 'anna@example.com', 2, 25.99, '2026-01-12 10:05:00')
+   ('Ivan Petrov', 'ivan@example.com', 2, 24.99, '2026-01-09 15:10:00')
+   ('Olga Smirnova', 'olga@example.com', 2, 17.25, '2026-01-14 16:00:00')
+   ('Petr Ivanov', 'petr@example.com', 2, 13.99, '2026-01-13 14:30:00')
+
+--- query 18 ---
+WITH anomalies AS ( SELECT o.id, '╨í╤â╨╝╨╝╨░ ╨╜╨╡ ╤ü╨╛╨▓╨┐╨░╨┤╨░╨╡╤é ╤ü ╨┐╨╛╨╖╨╕╤å╨╕╤Å╨╝╨╕' AS issue FROM orders o JOIN ( SELECT order_id, SUM(qty * unit_price) AS items_sum FROM order_items GROUP BY order_...
+columns: ['order_id', 'issue', 'status', 'total_amount']
+rows: 3
+   (4, '╨í╤â╨╝╨╝╨░ ╨╜╨╡ ╤ü╨╛╨▓╨┐╨░╨┤╨░╨╡╤é ╤ü ╨┐╨╛╨╖╨╕╤å╨╕╤Å╨╝╨╕', 'paid', 100)
+   (5, '╨₧╤é╨╝╨╡╨╜╤æ╨╜, ╨╜╨╛ ╨╛╨┐╨╗╨░╤ç╨╡╨╜', 'cancelled', 19.99)
+   (10, '╨₧╨┐╨╗╨░╤ç╨╡╨╜, ╨╜╨╛ ╨▒╨╡╨╖ ╨┐╨╗╨░╤é╨╡╨╢╨░', 'paid', 9.99)
+
+--- query 19 ---
+SELECT o.id, o.total_amount, SUM(oi.qty * oi.unit_price) AS items_sum, o.total_amount - SUM(oi.qty * oi.unit_price) AS diff FROM orders o JOIN order_items oi ON oi.order_id = o.id ...
+columns: ['id', 'total_amount', 'items_sum', 'diff']
+rows: 1
+   (4, 100, 15.99, 84.01)
+
+--- query 20 ---
+SELECT o.id, o.status AS order_status, p.status AS payment_status, p.amount FROM orders o JOIN payments p ON p.order_id = o.id WHERE o.status = 'cancelled' AND p.status = 'success'
+columns: ['id', 'order_status', 'payment_status', 'amount']
+rows: 1
+   (5, 'cancelled', 'success', 19.99)
+
+--- query 21 ---
+SELECT oi.order_id, pr.name, oi.unit_price AS price_in_order, pr.price AS current_price FROM order_items oi JOIN products pr ON pr.id = oi.product_id WHERE oi.unit_price <> pr.pric...
+columns: ['order_id', 'name', 'price_in_order', 'current_price']
+rows: 0
+
+--- query 22 ---
+SELECT product_id, customer_id, COUNT(*) AS review_count FROM reviews GROUP BY product_id, customer_id HAVING COUNT(*) > 1
+columns: ['product_id', 'customer_id', 'review_count']
+rows: 0
+
+--- query 23 ---
+SELECT id, email, full_name, phone FROM customers WHERE phone IS NULL OR email IS NULL OR full_name IS NULL
+columns: ['id', 'email', 'full_name', 'phone']
+rows: 1
+   (3, 'petr@example.com', 'Petr Ivanov', None)
+
+--- query 24 ---
+SELECT o.id, c.full_name, c.is_blocked, o.status FROM orders o JOIN customers c ON c.id = o.customer_id WHERE c.is_blocked = 1
+columns: ['id', 'full_name', 'is_blocked', 'status']
+rows: 0
+
+--- query 25 ---
+SELECT id, checkin_date, checkout_date FROM ( SELECT 1 AS id, DATE('2018-01-01') AS checkin_date, DATE('2019-01-01') AS checkout_date ) AS demo_booking WHERE checkout_date <= check...
+columns: ['id', 'checkin_date', 'checkout_date']
+rows: 0
+
+--- query 26 ---
+SELECT status, COUNT(*) AS orders_count, SUM(total_amount) AS total_sum, MIN(created_at) AS first_order, MAX(created_at) AS last_order FROM orders GROUP BY status ORDER BY orders_c...
+columns: ['status', 'orders_count', 'total_sum', 'first_order', 'last_order']
+rows: 5
+   ('paid', 5, 235.45, '2026-01-05 10:00:00', '2026-01-14 16:00:00')
+   ('new', 2, 19.990000000000002, '2026-01-07 09:15:00', '2026-01-12 10:05:00')
+   ('shipped', 1, 39.98, '2026-01-06 11:20:00', '2026-01-06 11:20:00')
+   ('refunded', 1, 19.99, '2026-01-13 14:30:00', '2026-01-13 14:30:00')
+   ('cancelled', 1, 19.99, '2026-01-09 15:10:00', '2026-01-09 15:10:00')
+
+╨Æ╤ï╨┐╨╛╨╗╨╜╨╡╨╜╨╛ ╨╖╨░╨┐╤Ç╨╛╤ü╨╛╨▓: 26
+

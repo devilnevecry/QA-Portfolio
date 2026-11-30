@@ -19,7 +19,7 @@ class InventoryPage:
         self.prices = page.locator(".inventory_item_price")
         self.cart_badge = page.locator(".shopping_cart_badge")
         self.cart_link = page.locator(".shopping_cart_link")
-        self.sort_dropdown = page.locator('[data-test="product_sort_container"]')
+        self.sort_dropdown = page.locator("select.product_sort_container")
         self.menu_button = page.locator("#react-burger-menu-btn")
         self.logout_link = page.locator("#logout_sidebar_link")
         self.reset_link = page.locator("#reset_sidebar_link")
@@ -46,6 +46,9 @@ class InventoryPage:
 
     def open_product(self, name: str) -> "InventoryPage":
         self.names.filter(has_text=name).first.click()
+        # Клик инициирует SPA-навигацию — ждём смены URL, иначе assertions
+        # выполняются ещё на странице каталога (нестабильность в первом прогоне).
+        self.page.wait_for_url("**/inventory-item.html?id=*")
         return self
 
     def names_list(self) -> list[str]:

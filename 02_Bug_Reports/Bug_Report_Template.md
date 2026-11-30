@@ -21,7 +21,7 @@
 | **Fix Version/s** | [Планируемая версия исправления] |
 | **Component** | [Модуль: Login / Cart / Checkout / API / ...] |
 | **Labels** | `[метка1]`, `[метка2]` |
-| **Reporter** | devilnevecry |
+| **Reporter** | QA Engineer |
 | **Assignee** | Dev Team / ответственный разработчик |
 | **Created / Updated** | [ДД.ММ.ГГГГ] |
 
@@ -66,9 +66,7 @@
 
 ### Attachments
 
-- `evidence/KEY-ID_screenshot.png`
-- `evidence/KEY-ID_video.mp4`
-- `evidence/KEY-ID_logs.txt`
+- Скриншот, видео и лог прикладываются в задачу при реальном оформлении.
 
 ### Checklist перед отправкой
 

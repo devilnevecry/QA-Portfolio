@@ -13,7 +13,7 @@
 | **Браузеры** | Chrome 120+, Firefox 121+, Safari 17, Edge 120 |
 | **Устройства** | Desktop 1920×1080 / 1366×768; Mobile 390×844 (iPhone 12/13) |
 | **Тип тестирования** | Smoke, Functional, UI/UX, Regression (выборочно) |
-| **Автор** | devilnevecry |
+| **Автор** | QA Engineer |
 | **Дата** | 30.11.2026 |
 | **Статус** | In Progress |
 

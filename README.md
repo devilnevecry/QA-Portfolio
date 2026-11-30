@@ -16,15 +16,12 @@
 
 ---
 
-## 👤 Обо мне
+## 🧠 Подход
 
-**QA Engineer (Middle)** — devilnevecry
-
-- **Профиль:** [github.com/devilnevecry](https://github.com/devilnevecry)
-- **Контакт:** devilnevecry@users.noreply.github.com
 - **Фокус:** функциональное и API-тестирование, автоматизация на Python, проверка данных в БД, расследование инцидентов по логам.
-- **Инструменты:** Jira, Postman / Newman, Playwright, Pytest, MySQL / PostgreSQL, Kibana (KQL), Locust, Git / GitHub Actions.
 - **Методология:** тест-дизайн (классы эквивалентности, граничные значения, pairwise, таблицы решений), Agile / Scrum.
+- **Принцип:** сначала воспроизвести и зафиксировать фактическое поведение, потом писать assertion. Все ассерты в этом репозитории выверены реальными прогонами, а не «красивой» документацией.
+- **Привычка:** сохранять лог первого (неудачного) прогона рядом с финальным — по нему видно, что именно пошло не так и как исправлено.
 
 ---
 
@@ -56,14 +53,17 @@ QA-Portfolio/
 │   ├── Bug_Reports.md               # 9 багов в стиле Jira + матрица Severity × Priority
 │   └── Bug_Report_Template.md       # Переиспользуемый шаблон баг-репорта
 ├── 03_API_Testing/
-│   ├── Demo_API.postman_collection.json  # 15 запросов, 40+ ассертов, переменные и pre-request скрипты
+│   ├── Demo_API.postman_collection.json  # 15 запросов, 32 ассерта, переменные и pre-request скрипты
 │   ├── Demo_API.postman_environment.json # Окружение для импорта
-│   ├── API_Test_Cases.md                 # 16 API-тест-кейсов
-│   └── README.md                         # Импорт в Postman и запуск через Newman
+│   ├── API_Test_Cases.md                 # 17 API-тест-кейсов
+│   ├── README.md                         # Импорт в Postman и запуск через Newman
+│   └── artifacts/                        # newman-first-run.log (5 failed) + newman-run.log (0 failed)
 ├── 04_SQL/
 │   ├── schema.sql                   # 7 таблиц + тестовые данные с намеренными аномалиями
-│   ├── Queries.sql                  # 20+ запросов: JOIN, агрегация, CTE, окна, data QA
-│   └── README.md                    # Модель данных, инструкция, примеры находок
+│   ├── Queries.sql                  # 26 запросов: JOIN, агрегация, CTE, окна, data QA
+│   ├── run_checks.py                # Адаптация схемы под SQLite и прогон всех запросов
+│   ├── README.md                    # Модель данных, инструкция, примеры находок
+│   └── artifacts/query-results.log  # Реальный вывод 26 запросов
 ├── 05_Automation/
 │   ├── config.py                    # Базовый URL, пользователи, вьюпорт
 │   ├── conftest.py                  # Фикстуры браузера и залогиненной страницы
@@ -71,7 +71,8 @@ QA-Portfolio/
 │   ├── requirements.txt
 │   ├── pages/                       # Page Object Model (login, inventory, cart, checkout)
 │   ├── tests/                       # 26 тестовых случаев (включая параметризацию)
-│   └── README.md                    # Установка, запуск, маркеры
+│   ├── README.md                    # Установка, запуск, маркеры, разбор падений
+│   └── artifacts/                   # pytest-first-run.log (4 failed) + pytest-run.log (26 passed)
 ├── 06_Logs_Analysis/
 │   ├── sample_logs.jsonl            # 27 обезличенных событий 4 microservices
 │   ├── Kibana_KQL_Examples.md       # 30+ KQL-запросов и правила алертов
@@ -97,27 +98,41 @@ QA-Portfolio/
 
 ### Баг-репорты
 - **9 дефектов** разной серьёзности: от расхождения сумм в корзине до отсутствующих ALT-атрибутов.
-- Для каждого — окружение, шаги, фактический/ожидаемый результат, воспроизводимость, workaround и вложения.
+- Для каждого — окружение, шаги, фактический/ожидаемый результат, воспроизводимость и workaround.
 - Матрица **Severity × Priority** и шаблон нового бага.
 
 ### API
 - Коллекция Postman на 15 запросов: health check, авторизация, CRUD бронирований, негативные сценарии.
 - Проверки статус-кодов, времени отклика, структуры JSON и типов полей.
-- Передача `token` и `bookingId` между запросами; запуск через Newman.
+- Передача `token`, `bookingId` и `filteredBookingId` между запросами; запуск через Newman.
+- В коллекции отражены **реальные расхождения с документацией**: `POST /auth` возвращает 200 при неверном пароле, список выдаёт только ID, `additionalneeds` необязателен.
 
 ### SQL
 - Схема из 7 таблиц с «грязными» данными: расхождение сумм, отменённый но оплаченный заказ, активный товар с нулевым остатком.
-- Запросы находят эти аномалии: `JOIN`, `LEFT JOIN + IS NULL`, `GROUP BY/HAVING`, `IN/NOT EXISTS`, `ROW_NUMBER`, `RANK`, `CTE`, `UNION ALL`.
+- **26 запросов** находят эти аномалии: `JOIN`, `LEFT JOIN + IS NULL`, `GROUP BY/HAVING`, `IN/NOT EXISTS`, `ROW_NUMBER`, `RANK`, `CTE`, `UNION ALL`.
+- `run_checks.py` прогоняет их локально на SQLite и пишет реальный вывод в `artifacts/query-results.log`.
 
 ### Автоматизация
 - **26 тестовых случаев** (с учётом параметризации) на Pytest + Playwright с Page Object Model.
 - Фикстуры браузера на сессию и изолированного контекста на тест; явные ожидания вместо `sleep`.
 - Маркеры (`smoke`, `negative`, `calculation`, `regression`, `ui`) и CI-пайплайн.
+- Первый прогон дал 4 падения; все причины и исправления описаны в `05_Automation/README.md`.
 
 ### Логи и производительность
 - 30+ KQL-запросов: поиск 5xx, медленные запросы, трейсинг по `trace.id`, всплески 401.
 - Разбор инцидента: временная шкала, каскадный отказ `payments → orders → gateway`, гипотеза и 9 рекомендаций.
 - Locust-сценарии с весами и headless-отчётностью; план с NFR и перцентилями.
+
+### Реальные прогоны
+
+| Артефакт | Первый запуск | Итог |
+| :--- | :--- | :--- |
+| Pytest | `pytest-first-run.log` — 4 failed, 22 passed | `pytest-run.log` — 26 passed |
+| Newman | `newman-first-run.log` — 5 failed, 31 assertion | `newman-run.log` — 0 failed, 32 assertion |
+| SQL | — | `query-results.log` — 26 запросов без ошибок |
+
+Оба первых лога оставлены намеренно: по ним видно, как выглядит настоящая отладка,
+а не только идеальный результат.
 
 ---
 
@@ -159,18 +174,11 @@ locust -f locustfile.py --host=https://restful-booker.herokuapp.com
 | Методов тест-дизайна | 7 |
 | Баг-репортов | 9 |
 | Postman-запросов | 15 |
-| API-тест-кейсов | 16 |
-| SQL-запросов | 20+ |
+| API-тест-кейсов | 17 |
+| SQL-запросов | 26 |
 | Автотестов (с учётом параметризации) | 26 |
 | KQL-запросов | 30+ |
 | Locust-сценариев | 4 |
-
----
-
-## 📫 Контакты
-
-- **GitHub:** [github.com/devilnevecry](https://github.com/devilnevecry)
-- **Email:** devilnevecry@users.noreply.github.com
 
 ---
 
@@ -181,4 +189,4 @@ locust -f locustfile.py --host=https://restful-booker.herokuapp.com
 [Restful-Booker](https://restful-booker.herokuapp.com), синтетические логи и тестовая БД.
 Реальные коммерческие данные и учётные записи не используются.
 
-**Лицензия:** [MIT](./LICENSE) — `@devilnevecry`, 2026.
+**Лицензия:** [MIT](./LICENSE), 2026.

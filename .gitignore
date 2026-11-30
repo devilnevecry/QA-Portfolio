@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# QA Portfolio: сохраняем реальные логи прогонов
+!05_Automation/artifacts/*.log
+!03_API_Testing/artifacts/*.log
+!04_SQL/artifacts/*.log
