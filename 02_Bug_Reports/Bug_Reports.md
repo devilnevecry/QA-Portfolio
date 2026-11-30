@@ -308,33 +308,37 @@
 
 ---
 
-## BUG-009 | [Trivial / Low] Отсутствует ALT-атрибут у изображений товаров
+## BUG-009 | [Trivial / Low] Подозрение на отсутствие ALT-атрибутов — Closed, Not a Bug
 
 | Поле | Значение |
 | :--- | :--- |
 | **Key** | BUG-009 |
-| **Summary** | Product images are missing meaningful ALT text |
+| **Summary** | Suspected missing ALT text on product images — not reproduced |
 | **Issue Type** | Bug |
-| **Status** | Open |
+| **Status** | Closed |
+| **Resolution** | Not a Bug |
 | **Severity** | Trivial |
 | **Priority** | Low |
 | **Component** | Accessibility |
-| **Labels** | `a11y`, `wcag`, `ui` |
-| **Environment** | Chrome 120 / Windows 11 + NVDA 2023.3 |
-| **Steps to Reproduce:** | |
-| 1. Авторизоваться `standard_user / secret_sauce`. | |
-| 2. Включить скринридер (NVDA) и открыть каталог. | |
-| 3. Перемещаться по изображениям товаров. | |
+| **Labels** | `a11y`, `wcag`, `false-positive` |
+| **Environment** | Chrome 120 / Windows 11, axe-core 4.10.2 |
 
-**Expected Result:**
-- Скринридер озвучивает назначение изображения (например, «Sauce Labs Backpack»).
+**Шаги проверки:**
+1. Запустить `11_Accessibility/axe_check.py` на страницах логина и каталога.
+2. Посмотреть правила WCAG 2.1 A/AA в `artifacts/axe-results.json`.
 
-**Actual Result:**
-- Изображения озвучиваются как «графика» без описания; ALT пустой или отсутствует.
+**Ожидалось:** нарушение 1.1.1 Non-text Content — у изображений нет осмысленного ALT.
 
-**Impact:** Нарушение WCAG 2.1 AA (1.1.1 Non-text Content).
+**Фактически:** axe-core не нашёл ни одного нарушения:
+- логин: 0 violations / 18 passes;
+- каталог: 0 violations / 26 passes / 1 incomplete.
 
-**Recommendation:** Добавить `alt="{название товара}"` для всех изображений каталога.
+В DOM у изображений товаров есть `alt="Sauce Labs Backpack"` и т.п. — как и у кнопки меню
+(`alt="Open Menu"`). Первоначальное наблюдение было сделано визуально и не подтвердилось.
+
+**Вывод:** дефект закрыт как **Not a Bug**. Оставил запись в репозитории специально,
+чтобы показать, что я закрываю неподтверждённые находки, а не только открываю баги.
+Единичный `incomplete` на каталоге требует ручной проверки, но не является нарушением.
 
 ---
 
@@ -350,9 +354,9 @@
 | BUG-006 | Major | Medium | Checkout | Open |
 | BUG-007 | Major | Medium | UI / Responsive | Open |
 | BUG-008 | Minor | Low | Performance | Open |
-| BUG-009 | Trivial | Low | Accessibility | Open |
+| BUG-009 | Trivial | Low | Accessibility | Closed (Not a Bug) |
 
-**Итого:** 9 дефектов — 4 Major, 4 Minor, 1 Trivial.
+**Итого:** 9 зарегистрированных находок — 8 открытых (4 Major, 4 Minor) и 1 закрытая как Not a Bug.
 **Рекомендация по релизу:** No-Go до исправления BUG-001 (расхождение сумм) и BUG-002 (скрытая валидация логина).
 
 > Шаблон для новых багов: [`Bug_Report_Template.md`](./Bug_Report_Template.md).

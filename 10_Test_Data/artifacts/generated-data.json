@@ -1,0 +1,223 @@
+{
+  "customers": [
+    {
+      "id": 1,
+      "email": "anna.smith1@example.test",
+      "full_name": "Anna Smith",
+      "phone": "+79000000001",
+      "is_blocked": false,
+      "registered_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "email": "petr.ivanov2@example.test",
+      "full_name": "Petr Ivanov",
+      "phone": "+79000000002",
+      "is_blocked": false,
+      "registered_at": "2026-01-02T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "email": "maria.volkova3@example.test",
+      "full_name": "Maria Volkova",
+      "phone": "+79000000003",
+      "is_blocked": false,
+      "registered_at": "2026-01-03T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "email": "nikita.orlov4@example.test",
+      "full_name": "Nikita Orlov",
+      "phone": null,
+      "is_blocked": false,
+      "registered_at": "2026-01-04T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "email": "olga.smirnova5@example.test",
+      "full_name": "Olga Smirnova",
+      "phone": "+79000000005",
+      "is_blocked": false,
+      "registered_at": "2026-01-05T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "email": "alex.brown6@example.test",
+      "full_name": "Alex Brown",
+      "phone": "+79000000006",
+      "is_blocked": false,
+      "registered_at": "2026-01-06T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "email": "elena.jones7@example.test",
+      "full_name": "Elena Jones",
+      "phone": "+79000000007",
+      "is_blocked": true,
+      "registered_at": "2026-01-07T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "email": "ivan.petrov8@example.test",
+      "full_name": "Ivan Petrov",
+      "phone": null,
+      "is_blocked": false,
+      "registered_at": "2026-01-08T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "email": "anna.smith9@example.test",
+      "full_name": "Anna Smith",
+      "phone": "+79000000009",
+      "is_blocked": false,
+      "registered_at": "2026-01-09T10:00:00Z"
+    },
+    {
+      "id": 10,
+      "email": "petr.ivanov10@example.test",
+      "full_name": "Petr Ivanov",
+      "phone": "+79000000010",
+      "is_blocked": false,
+      "registered_at": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "sku": "TG-0001",
+      "name": "Test Bike Light",
+      "price": 64.3,
+      "stock_qty": 2,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "sku": "TG-0002",
+      "name": "Test T-Shirt",
+      "price": 74.41,
+      "stock_qty": 16,
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "sku": "TG-0003",
+      "name": "Test Fleece Jacket",
+      "price": 23.1,
+      "stock_qty": 0,
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "sku": "TG-0004",
+      "name": "Test Onesie",
+      "price": 73.91,
+      "stock_qty": 44,
+      "is_active": true
+    },
+    {
+      "id": 5,
+      "sku": "TG-0005",
+      "name": "Test Mouse",
+      "price": 74.33,
+      "stock_qty": 35,
+      "is_active": true
+    },
+    {
+      "id": 6,
+      "sku": "TG-0006",
+      "name": "Test Cable",
+      "price": 9.61,
+      "stock_qty": 28,
+      "is_active": true
+    },
+    {
+      "id": 7,
+      "sku": "TG-0007",
+      "name": "Test Lamp",
+      "price": 4.15,
+      "stock_qty": 6,
+      "is_active": true
+    },
+    {
+      "id": 8,
+      "sku": "TG-0008",
+      "name": "Test Backpack",
+      "price": 22.65,
+      "stock_qty": 33,
+      "is_active": true
+    },
+    {
+      "id": 9,
+      "sku": "TG-0009",
+      "name": "Test Bike Light",
+      "price": 60.6,
+      "stock_qty": 36,
+      "is_active": true
+    },
+    {
+      "id": 10,
+      "sku": "TG-0010",
+      "name": "Test T-Shirt",
+      "price": 20.68,
+      "stock_qty": 42,
+      "is_active": false
+    }
+  ],
+  "bookings": [
+    {
+      "firstname": "Ivan",
+      "lastname": "Petrov",
+      "totalprice": 409,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-02-01",
+        "checkout": "2026-02-06"
+      },
+      "additionalneeds": null
+    },
+    {
+      "firstname": "Anna",
+      "lastname": "Smith",
+      "totalprice": 329,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-02-02",
+        "checkout": "2026-02-07"
+      },
+      "additionalneeds": "Breakfast"
+    },
+    {
+      "firstname": "Petr",
+      "lastname": "Ivanov",
+      "totalprice": 264,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-02-03",
+        "checkout": "2026-02-08"
+      },
+      "additionalneeds": null
+    },
+    {
+      "firstname": "Maria",
+      "lastname": "Volkova",
+      "totalprice": 162,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-02-04",
+        "checkout": "2026-02-09"
+      },
+      "additionalneeds": "Breakfast"
+    },
+    {
+      "firstname": "Nikita",
+      "lastname": "Orlov",
+      "totalprice": 279,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-02-05",
+        "checkout": "2026-02-10"
+      },
+      "additionalneeds": null
+    }
+  ]
+}

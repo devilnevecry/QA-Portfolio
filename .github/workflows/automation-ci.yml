@@ -1,46 +1,103 @@
-name: Playwright Tests
+name: QA Checks
 
 on:
   push:
     paths:
+      - '03_API_Testing/**'
+      - '04_SQL/**'
       - '05_Automation/**'
+      - '11_Accessibility/**'
       - '.github/workflows/automation-ci.yml'
   pull_request:
     paths:
+      - '03_API_Testing/**'
+      - '04_SQL/**'
       - '05_Automation/**'
+      - '11_Accessibility/**'
   workflow_dispatch:
 
 jobs:
-  test:
-    name: Run UI tests
+  ui-tests:
+    name: UI tests (Pytest + Playwright)
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r 05_Automation/requirements.txt
-
-      - name: Install Playwright browser
+      - name: Install Chromium
         run: python -m playwright install --with-deps chromium
-
       - name: Run tests
         working-directory: 05_Automation
         run: pytest --junitxml=test-results/results.xml
-
-      - name: Upload test results
+      - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: junit-results
           path: 05_Automation/test-results/results.xml
+          if-no-files-found: ignore
+
+  api-tests:
+    name: API tests (Newman)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Newman
+        run: npm install -g newman
+      - name: Run collection
+        working-directory: 03_API_Testing
+        run: newman run Demo_API.postman_collection.json -e Demo_API.postman_environment.json --reporters cli,junit --reporter-junit-export newman-results.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-results
+          path: 03_API_Testing/newman-results.xml
+          if-no-files-found: ignore
+
+  sql-checks:
+    name: Data checks (SQLite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run queries
+        working-directory: 04_SQL
+        run: python run_checks.py
+
+  accessibility:
+    name: Accessibility (axe-core)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r 05_Automation/requirements.txt
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Run axe-core scan
+        working-directory: 11_Accessibility
+        run: python axe_check.py
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-results
+          path: 11_Accessibility/artifacts/axe-results.json
           if-no-files-found: ignore

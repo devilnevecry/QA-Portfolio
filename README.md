@@ -36,7 +36,12 @@
 | **Автоматизация UI** | Python, Pytest, Playwright, Page Object Model | [05_Automation](./05_Automation) |
 | **Анализ логов** | Kibana, KQL, корреляция по `trace.id`, разбор инцидента | [06_Logs_Analysis](./06_Logs_Analysis) |
 | **Нагрузочное тестирование** | Locust, NFR, p95/p99, RPS | [07_Performance_Testing](./07_Performance_Testing) |
-| **CI/CD** | GitHub Actions | [.github/workflows](./.github/workflows) |
+| **BDD-спецификации** | Gherkin, Scenario Outline, tags | [08_BDD_Features](./08_BDD_Features) |
+| **Эксплоративное тестирование** | Чартер, эвристики SFDCPOTI, time-box | [09_Exploratory_Testing](./09_Exploratory_Testing) |
+| **Тестовые данные** | Python, детерминированный seed, SQL/JSON | [10_Test_Data](./10_Test_Data) |
+| **Доступность** | axe-core, WCAG 2.1 A/AA, Playwright | [11_Accessibility](./11_Accessibility) |
+| **Отчётность и аналитика** | Test Summary, Defect Analysis, Traceability | [Reports](./Reports) |
+| **CI/CD** | GitHub Actions: UI + API + SQL + a11y | [.github/workflows](./.github/workflows) |
 
 ---
 
@@ -80,9 +85,31 @@ QA-Portfolio/
 ├── 07_Performance_Testing/
 │   ├── locustfile.py                # 4 сценария с весами и кастомными проверками
 │   ├── Performance_Test_Plan.md     # NFR, модель нагрузки, метрики, критерии
-│   └── README.md                    # Запуск в UI и headless-режиме
+│   ├── README.md                    # Запуск в UI и headless-режиме
+│   └── artifacts/                   # locust-run.log, HTML-отчёт, stats.csv
+├── 08_BDD_Features/
+│   ├── login.feature                # Вход, валидации, logout
+│   ├── cart.feature                 # Корзина и навигация
+│   ├── checkout.feature             # Оформление, расчёты, известный баг
+│   └── README.md                    # Связь сценариев с автотестами
+├── 09_Exploratory_Testing/
+│   ├── Session_Charter.md           # Цель, область, эвристики, таймбокс
+│   ├── Session_Notes.md             # Хронология и находки реальной сессии
+│   └── README.md
+├── 10_Test_Data/
+│   ├── generate_data.py             # Детерминированный генератор (seed=42)
+│   ├── README.md
+│   └── artifacts/                   # generated-data.json + generated-inserts.sql
+├── 11_Accessibility/
+│   ├── axe_check.py                 # axe-core 4.10.2 через Playwright
+│   ├── README.md
+│   └── artifacts/axe-results.json   # 0 violations на 2 страницах
+├── Reports/
+│   ├── Test_Summary_Report.md       # Итоги прогонов, метрики, Go/No-Go
+│   ├── Defect_Analysis.md           # Распределение дефектов и приоритизация
+│   └── Traceability_Matrix.md       # Требования ↔ тесты ↔ баги ↔ автотесты ↔ SQL
 ├── .github/workflows/
-│   └── automation-ci.yml            # Прогон автотестов в GitHub Actions
+│   └── automation-ci.yml            # 4 джоба: UI, API, SQL, accessibility
 ├── LICENSE                          # MIT
 └── README.md
 ```
@@ -97,9 +124,9 @@ QA-Portfolio/
 - Тест-план с критериями входа/выхода и **7 методов тест-дизайна** с практическими примерами.
 
 ### Баг-репорты
-- **9 дефектов** разной серьёзности: от расхождения сумм в корзине до отсутствующих ALT-атрибутов.
+- **9 зарегистрированных находок**: 8 открытых дефектов и 1 закрытая как **Not a Bug** (ALT-атрибуты — гипотеза не подтвердилась axe-core).
 - Для каждого — окружение, шаги, фактический/ожидаемый результат, воспроизводимость и workaround.
-- Матрица **Severity × Priority** и шаблон нового бага.
+- Матрица **Severity × Priority**, аналитика дефектов и шаблон нового бага.
 
 ### API
 - Коллекция Postman на 15 запросов: health check, авторизация, CRUD бронирований, негативные сценарии.
@@ -121,7 +148,18 @@ QA-Portfolio/
 ### Логи и производительность
 - 30+ KQL-запросов: поиск 5xx, медленные запросы, трейсинг по `trace.id`, всплески 401.
 - Разбор инцидента: временная шкала, каскадный отказ `payments → orders → gateway`, гипотеза и 9 рекомендаций.
-- Locust-сценарии с весами и headless-отчётностью; план с NFR и перцентилями.
+- Locust: реальный прогон 10 ВП / 30 с — 117 запросов, 0 отказов, p95 500 мс; HTML-отчёт в `artifacts/`.
+
+### BDD, эксплоратив и данные
+- 3 Gherkin-фичи (`login`, `cart`, `checkout`) с `Scenario Outline` и тегом `@known-bug`, связанные с автотестами.
+- Эксплоративная сессия по чартеру: эвристики SFDCPOTI, хронология находок, рефлексия и обновление чек-листа.
+- Генератор тестовых данных на stdlib с фиксированным seed: JSON для API и INSERT'ы для БД.
+
+### Доступность и отчётность
+- axe-core 4.10.2: реальный аудит двух страниц, 0 violations; ложная находка BUG-009 закрыта как Not a Bug.
+- `Reports/Test_Summary_Report.md` — метрики прогонов и вердикт **No-Go** с обоснованием.
+- `Reports/Defect_Analysis.md` — распределение дефектов, приоритизация исправлений.
+- `Reports/Traceability_Matrix.md` — требования ↔ тест-кейсы ↔ баги ↔ автотесты ↔ API ↔ SQL, плюс 4 честно описанных пробела покрытия.
 
 ### Реальные прогоны
 
@@ -130,6 +168,9 @@ QA-Portfolio/
 | Pytest | `pytest-first-run.log` — 4 failed, 22 passed | `pytest-run.log` — 26 passed |
 | Newman | `newman-first-run.log` — 5 failed, 31 assertion | `newman-run.log` — 0 failed, 32 assertion |
 | SQL | — | `query-results.log` — 26 запросов без ошибок |
+| Locust | — | 117 запросов, 0 отказов, p95 500 мс |
+| axe-core | — | 0 violations на 2 страницах |
+| Генератор данных | — | 10 клиентов, 10 товаров, 5 броней |
 
 Оба первых лога оставлены намеренно: по ним видно, как выглядит настоящая отладка,
 а не только идеальный результат.
@@ -161,6 +202,18 @@ newman run Demo_API.postman_collection.json \
 cd ../07_Performance_Testing
 pip install locust
 locust -f locustfile.py --host=https://restful-booker.herokuapp.com
+
+# 5. SQL-проверки локально (без MySQL)
+cd ../04_SQL
+python run_checks.py > artifacts/query-results.log
+
+# 6. Accessibility
+cd ../11_Accessibility
+python axe_check.py
+
+# 7. Генерация тестовых данных
+cd ../10_Test_Data
+python generate_data.py
 ```
 
 ---
@@ -179,6 +232,12 @@ locust -f locustfile.py --host=https://restful-booker.herokuapp.com
 | Автотестов (с учётом параметризации) | 26 |
 | KQL-запросов | 30+ |
 | Locust-сценариев | 4 |
+| Gherkin-фич | 3 |
+| Эксплоративных сессий | 1 |
+| Сгенерированных записей данных | 25 |
+| Страниц в axe-аудите | 2 |
+| Отчётов в `Reports/` | 3 |
+| Джоб в GitHub Actions | 4 |
 
 ---
 

@@ -1,0 +1,16 @@
+[
+  {
+    "page": "login",
+    "url": "https://www.saucedemo.com/",
+    "violations": [],
+    "passes_count": 18,
+    "incomplete_count": 0
+  },
+  {
+    "page": "inventory",
+    "url": "https://www.saucedemo.com/inventory.html",
+    "violations": [],
+    "passes_count": 26,
+    "incomplete_count": 1
+  }
+]
