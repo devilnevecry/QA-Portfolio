@@ -46,7 +46,9 @@ class BookerUser(HttpUser):
     @task(1)
     def create_booking(self):
         """Создание бронирования с проверкой структуры ответа."""
-        with self.client.post("/booking", json=BOOKING_PAYLOAD, catch_response=True) as response:
+        with self.client.post(
+            "/booking", json=BOOKING_PAYLOAD, catch_response=True
+        ) as response:
             if response.status_code != 200:
                 response.failure(f"Expected 200, got {response.status_code}")
                 return

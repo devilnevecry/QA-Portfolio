@@ -46,3 +46,14 @@ python -m pytest
 `xfail(strict=True)` — это честный способ сказать: «тест должен упасть, пока баг не исправлен».
 Как только разработчик увеличит тач-цели, тест начнёт проходить, и pytest сообщит
 **XPASS (strict)** — то есть автоматически даст сигнал, что баг исправлен и можно снять xfail.
+
+## Если BUG-010 исправлен
+
+Как только размеры тач-целей приведены к 44×44 px:
+
+1. Снимите `@pytest.mark.xfail(strict=True)` с трёх тестов в `test_mobile.py`
+   (`test_add_to_cart_touch_target_is_large_enough`, `test_menu_button_touch_target`,
+   `test_sidebar_links_touch_target`).
+2. Уберите `@pytest.mark.known_bug` там, где он был только ради xfail.
+3. Запустите мобильные тесты: если раньше был XPASS (strict), прогоны станут зелёными
+   без xfail. Оставлять xfail после исправления бага нельзя — CI упадёт с XPASS.

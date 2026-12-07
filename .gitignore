@@ -228,3 +228,6 @@ __marimo__/
 !04_SQL/artifacts/*.log
 !07_Performance_Testing/artifacts/*.log
 !12_Mobile_Testing/artifacts/*.log
+
+# Kilo agent workdir — не коммитится в портфолио
+.kilo/

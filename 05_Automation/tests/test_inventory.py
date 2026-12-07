@@ -61,4 +61,6 @@ def test_product_detail_opened_from_catalog(logged_in_page):
     inventory.open_product("Sauce Labs Backpack")
     # На странице товара в DOM остаются и скрытые карточки каталога с таким же
     # data-test, поэтому берём имя именно из контейнера деталей.
-    expect(logged_in_page.locator(".inventory_details_name")).to_have_text("Sauce Labs Backpack")
+    expect(logged_in_page.locator(".inventory_details_name")).to_have_text(
+        "Sauce Labs Backpack"
+    )
