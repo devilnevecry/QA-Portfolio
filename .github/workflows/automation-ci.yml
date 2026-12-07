@@ -6,22 +6,34 @@ on:
       - '03_API_Testing/**'
       - '04_SQL/**'
       - '05_Automation/**'
+      - '10_Test_Data/**'
       - '11_Accessibility/**'
       - '12_Mobile_Testing/**'
+      - 'Reports/**'
+      - 'tests/**'
       - '.github/workflows/automation-ci.yml'
   pull_request:
     paths:
       - '03_API_Testing/**'
       - '04_SQL/**'
       - '05_Automation/**'
+      - '10_Test_Data/**'
       - '11_Accessibility/**'
       - '12_Mobile_Testing/**'
+      - 'Reports/**'
+      - 'tests/**'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ui-tests:
     name: UI tests (Pytest + Playwright)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,6 +49,8 @@ jobs:
       - name: Run tests
         working-directory: 05_Automation
         run: pytest --junitxml=test-results/results.xml
+      - name: Run helper script tests
+        run: python -m pytest tests/
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
@@ -48,11 +62,18 @@ jobs:
   api-tests:
     name: API tests (Newman)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: v1-npm-${{ runner.os }}
       - name: Install Newman
         run: npm install -g newman
       - name: Run collection
@@ -69,6 +90,8 @@ jobs:
   sql-checks:
     name: Data checks (SQLite)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,11 +99,23 @@ jobs:
           python-version: '3.12'
       - name: Run queries
         working-directory: 04_SQL
-        run: python run_checks.py
+        run: |
+          mkdir -p artifacts
+          python run_checks.py > artifacts/query-results.log
+      - name: Fail if any SQL query errored
+        working-directory: 04_SQL
+        run: |
+          if grep -q "ERROR:" artifacts/query-results.log; then
+            echo "::error::Обнаружены ошибки SQL-запросов"
+            cat artifacts/query-results.log
+            exit 1
+          fi
 
   accessibility:
     name: Accessibility (axe-core)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -107,6 +142,8 @@ jobs:
   mobile-tests:
     name: Mobile tests (device emulation)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

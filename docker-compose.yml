@@ -1,0 +1,5 @@
+services:
+  qa-tests:
+    build: .
+    working_directory: /app/05_Automation
+    command: pytest

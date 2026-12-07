@@ -46,7 +46,9 @@ def collect() -> dict:
 
     axe = json.loads(axe_raw) if axe_raw.strip() else []
     open_bugs = len(re.findall(r"^\| BUG-\d+ \|.*\| Open \|$", bugs, re.M))
-    closed_bugs = len(re.findall(r"^\| BUG-\d+ \|.*\| Closed \(Not a Bug\) \|$", bugs, re.M))
+    closed_bugs = len(
+        re.findall(r"^\| BUG-\d+ \|.*\| Closed \(Not a Bug\) \|$", bugs, re.M)
+    )
 
     data = {
         "generated_at": "2026-11-30",
@@ -78,7 +80,9 @@ def collect() -> dict:
             "pages": len(axe),
         },
         "bugs": {"open": open_bugs, "closed_not_bug": closed_bugs},
-        "screenshots": sorted(p.name for p in (ROOT / "13_Evidence/artifacts").glob("*.png")),
+        "screenshots": sorted(
+            p.name for p in (ROOT / "13_Evidence/artifacts").glob("*.png")
+        ),
     }
     return data
 
@@ -105,7 +109,7 @@ def render(data: dict) -> str:
 
     shots = "\n".join(
         f'<figure><img src="../13_Evidence/artifacts/{html.escape(name)}" alt="{html.escape(name)}">'
-        f'<figcaption>{html.escape(name)}</figcaption></figure>'
+        f"<figcaption>{html.escape(name)}</figcaption></figure>"
         for name in data["screenshots"]
     )
 
