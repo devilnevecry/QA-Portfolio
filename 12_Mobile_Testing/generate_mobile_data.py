@@ -15,16 +15,56 @@ from pathlib import Path
 ARTIFACTS = Path(__file__).parent / "artifacts"
 
 BASE_PROFILES = [
-    {"id": "iphone-12", "name": "iPhone 12", "os": "iOS 17.4", "width": 390, "height": 844,
-     "dpr": 3, "touch": True, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1"},
-    {"id": "iphone-se", "name": "iPhone SE", "os": "iOS 16.6", "width": 375, "height": 667,
-     "dpr": 2, "touch": True, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1"},
-    {"id": "pixel-7", "name": "Pixel 7", "os": "Android 14", "width": 412, "height": 915,
-     "dpr": 2.625, "touch": True, "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"},
-    {"id": "galaxy-s21", "name": "Galaxy S21", "os": "Android 13", "width": 360, "height": 800,
-     "dpr": 3, "touch": True, "ua": "Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"},
-    {"id": "ipad-mini", "name": "iPad mini", "os": "iPadOS 17.4", "width": 768, "height": 1024,
-     "dpr": 2, "touch": True, "ua": "Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1"},
+    {
+        "id": "iphone-12",
+        "name": "iPhone 12",
+        "os": "iOS 17.4",
+        "width": 390,
+        "height": 844,
+        "dpr": 3,
+        "touch": True,
+        "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
+    },
+    {
+        "id": "iphone-se",
+        "name": "iPhone SE",
+        "os": "iOS 16.6",
+        "width": 375,
+        "height": 667,
+        "dpr": 2,
+        "touch": True,
+        "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1",
+    },
+    {
+        "id": "pixel-7",
+        "name": "Pixel 7",
+        "os": "Android 14",
+        "width": 412,
+        "height": 915,
+        "dpr": 2.625,
+        "touch": True,
+        "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+    },
+    {
+        "id": "galaxy-s21",
+        "name": "Galaxy S21",
+        "os": "Android 13",
+        "width": 360,
+        "height": 800,
+        "dpr": 3,
+        "touch": True,
+        "ua": "Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+    },
+    {
+        "id": "ipad-mini",
+        "name": "iPad mini",
+        "os": "iPadOS 17.4",
+        "width": 768,
+        "height": 1024,
+        "dpr": 2,
+        "touch": True,
+        "ua": "Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
+    },
 ]
 
 NETWORK_PROFILES = [
@@ -76,7 +116,9 @@ def main() -> None:
     print(f"профилей устройств: {len(dataset['profiles'])}")
     print(f"сетевых профилей: {len(dataset['networks'])}")
     print(f"локалей: {len(dataset['locales'])}")
-    print(f"телефонов: {len(dataset['phones'])}, индексов: {len(dataset['postal_codes'])}")
+    print(
+        f"телефонов: {len(dataset['phones'])}, индексов: {len(dataset['postal_codes'])}"
+    )
 
 
 if __name__ == "__main__":

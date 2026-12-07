@@ -13,12 +13,12 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import expect, sync_playwright, ViewportSize
 
 BASE = "https://www.saucedemo.com"
 ARTIFACTS = Path(__file__).parent / "artifacts"
-DESKTOP = {"width": 1920, "height": 1080}
-MOBILE = {"width": 390, "height": 844}
+DESKTOP: ViewportSize = {"width": 1920, "height": 1080}
+MOBILE: ViewportSize = {"width": 390, "height": 844}
 
 
 def login(page) -> None:
@@ -56,12 +56,12 @@ def main() -> None:
         login(page)
         shoot(page, "03_catalog_1920x1080.png")
 
-        page.locator(".inventory_item").filter(has_text="Sauce Labs Backpack").get_by_role(
-            "button", name="Add to cart"
-        ).click()
-        page.locator(".inventory_item").filter(has_text="Sauce Labs Bike Light").get_by_role(
-            "button", name="Add to cart"
-        ).click()
+        page.locator(".inventory_item").filter(
+            has_text="Sauce Labs Backpack"
+        ).get_by_role("button", name="Add to cart").click()
+        page.locator(".inventory_item").filter(
+            has_text="Sauce Labs Bike Light"
+        ).get_by_role("button", name="Add to cart").click()
         expect(page.locator(".shopping_cart_badge")).to_have_text("2")
         page.locator(".shopping_cart_link").click()
         expect(page.locator(".cart_item")).to_have_count(2)
@@ -85,7 +85,9 @@ def main() -> None:
 
         # BUG-006: реально принимаем буквы в postal code
         login(page)
-        page.locator(".inventory_item").first.get_by_role("button", name="Add to cart").click()
+        page.locator(".inventory_item").first.get_by_role(
+            "button", name="Add to cart"
+        ).click()
         page.locator(".shopping_cart_link").click()
         page.locator('[data-test="checkout"]').click()
         page.locator('[data-test="firstName"]').fill("Ivan")
@@ -99,7 +101,10 @@ def main() -> None:
 
         # --- Mobile 390×844 ---
         mobile = browser.new_context(
-            viewport=MOBILE, device_scale_factor=3, is_mobile=True, has_touch=True,
+            viewport=MOBILE,
+            device_scale_factor=3,
+            is_mobile=True,
+            has_touch=True,
             user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
         )
         phone = mobile.new_page()
@@ -146,7 +151,9 @@ def main() -> None:
             document.body.appendChild(el);
         }""")
         shoot(phone, "09_bug010_touch_target_390x844.png")
-        manifest.append({"screenshot": "09_bug010_touch_target_390x844.png", "measured": coords})
+        manifest.append(
+            {"screenshot": "09_bug010_touch_target_390x844.png", "measured": coords}
+        )
         mobile.close()
         browser.close()
 

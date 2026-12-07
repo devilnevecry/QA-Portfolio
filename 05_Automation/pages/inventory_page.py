@@ -30,7 +30,9 @@ class InventoryPage:
 
     def item(self, name: str):
         """Локатор карточки товара по названию."""
-        return self.items.filter(has=self.page.locator(".inventory_item_name", has_text=name))
+        return self.items.filter(
+            has=self.page.locator(".inventory_item_name", has_text=name)
+        )
 
     def add_to_cart(self, name: str) -> "InventoryPage":
         self.item(name).get_by_role("button", name="Add to cart").click()
@@ -55,7 +57,9 @@ class InventoryPage:
         return self.names.all_inner_texts()
 
     def prices_as_floats(self) -> list[float]:
-        return [float(price.replace("$", "")) for price in self.prices.all_inner_texts()]
+        return [
+            float(price.replace("$", "")) for price in self.prices.all_inner_texts()
+        ]
 
     def expect_cart_count(self, count: int) -> None:
         if count == 0:

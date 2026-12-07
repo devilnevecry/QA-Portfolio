@@ -6,8 +6,14 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
 
-DATA = json.loads((Path(__file__).parent / "artifacts" / "mobile-test-data.json").read_text(encoding="utf-8"))
-PHONE_PROFILES = [profile for profile in DATA["profiles"] if profile["id"] != "ipad-mini"]
+DATA = json.loads(
+    (Path(__file__).parent / "artifacts" / "mobile-test-data.json").read_text(
+        encoding="utf-8"
+    )
+)
+PHONE_PROFILES = [
+    profile for profile in DATA["profiles"] if profile["id"] != "ipad-mini"
+]
 
 
 @pytest.fixture(scope="session")
@@ -18,7 +24,9 @@ def browser():
         instance.close()
 
 
-@pytest.fixture(params=PHONE_PROFILES, ids=[profile["id"] for profile in PHONE_PROFILES])
+@pytest.fixture(
+    params=PHONE_PROFILES, ids=[profile["id"] for profile in PHONE_PROFILES]
+)
 def mobile_page(browser, request):
     """Свежий мобильный контекст для каждого профиля устройства."""
     profile = request.param

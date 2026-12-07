@@ -8,12 +8,15 @@
 """
 
 import json
+import os
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 AXE_URL = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js"
-BASE_URL = "https://www.saucedemo.com"
+BASE_URL = os.getenv("SAUCE_BASE_URL", "https://www.saucedemo.com")
+SAUCE_USER = os.getenv("SAUCE_STANDARD_USER", "standard_user")
+SAUCE_PASSWORD = os.getenv("SAUCE_PASSWORD", "secret_sauce")
 ARTIFACTS = Path(__file__).parent / "artifacts"
 
 
@@ -53,8 +56,8 @@ def main() -> None:
         page.goto(BASE_URL)
         results.append(scan(page, "login"))
 
-        page.locator('[data-test="username"]').fill("standard_user")
-        page.locator('[data-test="password"]').fill("secret_sauce")
+        page.locator('[data-test="username"]').fill(SAUCE_USER)
+        page.locator('[data-test="password"]').fill(SAUCE_PASSWORD)
         page.locator('[data-test="login-button"]').click()
         page.locator(".inventory_item").first.wait_for()
         results.append(scan(page, "inventory"))
@@ -64,9 +67,13 @@ def main() -> None:
         json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     for report in results:
-        print(f"{report['page']}: violations={len(report['violations'])}, passes={report['passes_count']}")
+        print(
+            f"{report['page']}: violations={len(report['violations'])}, passes={report['passes_count']}"
+        )
         for violation in report["violations"]:
-            print(f"  [{violation['impact']}] {violation['id']}: {violation['help']} ({violation['nodes_count']} узлов)")
+            print(
+                f"  [{violation['impact']}] {violation['id']}: {violation['help']} ({violation['nodes_count']} узлов)"
+            )
 
 
 if __name__ == "__main__":

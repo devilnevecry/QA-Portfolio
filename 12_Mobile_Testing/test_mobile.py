@@ -27,7 +27,9 @@ def test_no_horizontal_scroll(mobile_page):
 @pytest.mark.mobile
 def test_add_to_cart_by_tap(mobile_page):
     page, _ = mobile_page
-    page.locator(".inventory_item").first.get_by_role("button", name="Add to cart").tap()
+    page.locator(".inventory_item").first.get_by_role(
+        "button", name="Add to cart"
+    ).tap()
     expect(page.locator(".shopping_cart_badge")).to_have_text("1")
 
 
@@ -51,7 +53,9 @@ def test_product_name_and_button_do_not_overlap(mobile_page):
 
 @pytest.mark.mobile
 @pytest.mark.known_bug
-@pytest.mark.xfail(strict=True, reason="BUG-010: кнопка 'Add to cart' имеет высоту 34 px")
+@pytest.mark.xfail(
+    strict=True, reason="BUG-010: кнопка 'Add to cart' имеет высоту 34 px"
+)
 def test_add_to_cart_touch_target_is_large_enough(mobile_page):
     page, _ = mobile_page
     size = page.evaluate(
@@ -66,7 +70,9 @@ def test_add_to_cart_touch_target_is_large_enough(mobile_page):
 
 @pytest.mark.mobile
 @pytest.mark.known_bug
-@pytest.mark.xfail(strict=True, reason="BUG-010: кнопка 'Open Menu' имеет размер 20x20 px")
+@pytest.mark.xfail(
+    strict=True, reason="BUG-010: кнопка 'Open Menu' имеет размер 20x20 px"
+)
 def test_menu_button_touch_target(mobile_page):
     page, _ = mobile_page
     size = page.evaluate(
@@ -76,12 +82,16 @@ def test_menu_button_touch_target(mobile_page):
             return { w: Math.round(r.width), h: Math.round(r.height) };
         }"""
     )
-    assert size["w"] >= MIN_TOUCH and size["h"] >= MIN_TOUCH, f"Кнопка меню слишком мала: {size}"
+    assert (
+        size["w"] >= MIN_TOUCH and size["h"] >= MIN_TOUCH
+    ), f"Кнопка меню слишком мала: {size}"
 
 
 @pytest.mark.mobile
 @pytest.mark.known_bug
-@pytest.mark.xfail(strict=True, reason="BUG-010: пункты бокового меню имеют высоту 41 px")
+@pytest.mark.xfail(
+    strict=True, reason="BUG-010: пункты бокового меню имеют высоту 41 px"
+)
 def test_sidebar_links_touch_target(mobile_page):
     page, _ = mobile_page
     page.locator("#react-burger-menu-btn").tap()
@@ -90,7 +100,9 @@ def test_sidebar_links_touch_target(mobile_page):
             .map(el => Math.round(el.getBoundingClientRect().height))
             .filter(h => h > 0)"""
     )
-    assert all(height >= MIN_TOUCH for height in heights), f"Высота пунктов меню: {heights}"
+    assert all(
+        height >= MIN_TOUCH for height in heights
+    ), f"Высота пунктов меню: {heights}"
 
 
 @pytest.mark.mobile
@@ -98,13 +110,17 @@ def test_orientation_change(mobile_page):
     page, profile = mobile_page
     landscape = profile["landscape"]
     page.set_viewport_size(landscape)
-    assert _no_horizontal_scroll(page), f"Горизонтальный скролл в landscape на {profile['name']}"
+    assert _no_horizontal_scroll(
+        page
+    ), f"Горизонтальный скролл в landscape на {profile['name']}"
 
 
 @pytest.mark.mobile
 def test_checkout_flow_on_mobile(mobile_page):
     page, _ = mobile_page
-    page.locator(".inventory_item").first.get_by_role("button", name="Add to cart").tap()
+    page.locator(".inventory_item").first.get_by_role(
+        "button", name="Add to cart"
+    ).tap()
     page.locator(".shopping_cart_link").tap()
     page.locator('[data-test="checkout"]').tap()
     page.locator('[data-test="firstName"]').fill("Ivan")
