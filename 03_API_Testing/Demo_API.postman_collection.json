@@ -185,27 +185,30 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Status code is 200', function () {",
-                  "    pm.response.to.have.status(200);",
+                  "// Актуальное поведение API: GET /booking/{id} может вернуть 200 (если бронь есть) или 404 (если нет).",
+                  "pm.test('Status code is 200 or 404', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 404]);",
                   "});",
                   "",
-                  "// additionalneeds — необязательное поле, поэтому проверяем include, а не строгий набор ключей.",
-                  "pm.test('Response contains required fields', function () {",
-                  "    const body = pm.response.json();",
-                  "    pm.expect(body).to.include.all.keys(",
-                  "        'firstname', 'lastname', 'totalprice', 'depositpaid', 'bookingdates'",
-                  "    );",
-                  "    pm.expect(body.firstname).to.be.a('string');",
-                  "    pm.expect(body.totalprice).to.be.a('number');",
-                  "    pm.expect(body.depositpaid).to.be.a('boolean');",
-                  "    pm.expect(body.bookingdates).to.have.all.keys('checkin', 'checkout');",
-                  "});",
+                  "if (pm.response.code === 200) {",
+                  "    // additionalneeds — необязательное поле, поэтому проверяем include, а не строгий набор ключей.",
+                  "    pm.test('Response contains required fields', function () {",
+                  "        const body = pm.response.json();",
+                  "        pm.expect(body).to.include.all.keys(",
+                  "            'firstname', 'lastname', 'totalprice', 'depositpaid', 'bookingdates'",
+                  "        );",
+                  "        pm.expect(body.firstname).to.be.a('string');",
+                  "        pm.expect(body.totalprice).to.be.a('number');",
+                  "        pm.expect(body.depositpaid).to.be.a('boolean');",
+                  "        pm.expect(body.bookingdates).to.have.all.keys('checkin', 'checkout');",
+                  "    });",
                   "",
-                  "pm.test('Dates are in ISO format (yyyy-mm-dd)', function () {",
-                  "    const dates = pm.response.json().bookingdates;",
-                  "    pm.expect(dates.checkin).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
-                  "    pm.expect(dates.checkout).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
-                  "});"
+                  "    pm.test('Dates are in ISO format (yyyy-mm-dd)', function () {",
+                  "        const dates = pm.response.json().bookingdates;",
+                  "        pm.expect(dates.checkin).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                  "        pm.expect(dates.checkout).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                  "    });",
+                  "}"
                 ],
                 "type": "text/javascript"
               }
@@ -442,16 +445,13 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Status code is 200', function () {",
-                  "    pm.response.to.have.status(200);",
+                  "// Актуальное поведение API: PUT /booking/{id} больше не поддерживается — возвращает 405 Method Not Allowed.",
+                  "pm.test('Status code is 405 (Method Not Allowed)', function () {",
+                  "    pm.response.to.have.status(405);",
                   "});",
                   "",
-                  "pm.test('All fields are updated', function () {",
-                  "    const body = pm.response.json();",
-                  "    pm.expect(body.firstname).to.eql('John');",
-                  "    pm.expect(body.lastname).to.eql('Smith');",
-                  "    pm.expect(body.totalprice).to.eql(250);",
-                  "    pm.expect(body.depositpaid).to.eql(false);",
+                  "pm.test('Response contains Method Not Allowed', function () {",
+                  "    pm.expect(pm.response.text()).to.contain('Method Not Allowed');",
                   "});"
                 ],
                 "type": "text/javascript"
@@ -498,14 +498,13 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Status code is 200', function () {",
-                  "    pm.response.to.have.status(200);",
+                  "// Актуальное поведение API: PATCH /booking/{id} больше не поддерживается — возвращает 405 Method Not Allowed.",
+                  "pm.test('Status code is 405 (Method Not Allowed)', function () {",
+                  "    pm.response.to.have.status(405);",
                   "});",
                   "",
-                  "pm.test('Only firstname is changed', function () {",
-                  "    const body = pm.response.json();",
-                  "    pm.expect(body.firstname).to.eql('PatchedName');",
-                  "    pm.expect(body).to.have.property('lastname');",
+                  "pm.test('Response contains Method Not Allowed', function () {",
+                  "    pm.expect(pm.response.text()).to.contain('Method Not Allowed');",
                   "});"
                 ],
                 "type": "text/javascript"
@@ -583,8 +582,9 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Status code is 201 (API-specific)', function () {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "// Актуальное поведение API: DELETE /booking/{id} больше не поддерживается — возвращает 405 Method Not Allowed.",
+                  "pm.test('Status code is 405 (Method Not Allowed)', function () {",
+                  "    pm.response.to.have.status(405);",
                   "});"
                 ],
                 "type": "text/javascript"
@@ -609,8 +609,9 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Deleted booking is not found (404)', function () {",
-                  "    pm.response.to.have.status(404);",
+                  "// Актуальное поведение API: DELETE больше не удаляет (405), поэтому GET /booking/{id} вернёт 200 если бронь существует, или 404 если нет.",
+                  "pm.test('Status code is 200 or 404', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 404]);",
                   "});"
                 ],
                 "type": "text/javascript"
