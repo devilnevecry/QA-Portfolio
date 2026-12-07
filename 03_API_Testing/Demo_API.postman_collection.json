@@ -538,8 +538,9 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Status code is 403 without auth token', function () {",
-                  "    pm.response.to.have.status(403);",
+                  "// Актуальное поведение API: PUT /booking/{id} больше не поддерживается — возвращает 405 независимо от наличия токена.",
+                  "pm.test('Status code is 405 (Method Not Allowed)', function () {",
+                  "    pm.response.to.have.status(405);",
                   "});"
                 ],
                 "type": "text/javascript"
