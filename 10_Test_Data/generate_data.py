@@ -15,8 +15,26 @@ from pathlib import Path
 
 ARTIFACTS = Path(__file__).parent / "artifacts"
 FIRST_NAMES = ["Ivan", "Anna", "Petr", "Maria", "Nikita", "Olga", "Alex", "Elena"]
-LAST_NAMES = ["Petrov", "Smith", "Ivanov", "Volkova", "Orlov", "Smirnova", "Brown", "Jones"]
-PRODUCTS = ["Backpack", "Bike Light", "T-Shirt", "Fleece Jacket", "Onesie", "Mouse", "Cable", "Lamp"]
+LAST_NAMES = [
+    "Petrov",
+    "Smith",
+    "Ivanov",
+    "Volkova",
+    "Orlov",
+    "Smirnova",
+    "Brown",
+    "Jones",
+]
+PRODUCTS = [
+    "Backpack",
+    "Bike Light",
+    "T-Shirt",
+    "Fleece Jacket",
+    "Onesie",
+    "Mouse",
+    "Cable",
+    "Lamp",
+]
 
 
 def random_string(length: int = 8) -> str:
@@ -106,16 +124,27 @@ def main() -> None:
     bookings = make_bookings()
 
     (ARTIFACTS / "generated-data.json").write_text(
-        json.dumps({"customers": customers, "products": products, "bookings": bookings},
-                   ensure_ascii=False, indent=2),
+        json.dumps(
+            {"customers": customers, "products": products, "bookings": bookings},
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
-    (ARTIFACTS / "generated-inserts.sql").write_text(to_sql(customers, products), encoding="utf-8")
+    (ARTIFACTS / "generated-inserts.sql").write_text(
+        to_sql(customers, products), encoding="utf-8"
+    )
 
-    print(f"customers: {len(customers)}, products: {len(products)}, bookings: {len(bookings)}")
-    print(f" клиентов с NULL в phone: {sum(1 for c in customers if c['phone'] is None)}")
+    print(
+        f"customers: {len(customers)}, products: {len(products)}, bookings: {len(bookings)}"
+    )
+    print(
+        f" клиентов с NULL в phone: {sum(1 for c in customers if c['phone'] is None)}"
+    )
     print(f" товаров с stock=0: {sum(1 for p in products if p['stock_qty'] == 0)}")
-    print(f" броней с additionalneeds: {sum(1 for b in bookings if b['additionalneeds'])}")
+    print(
+        f" броней с additionalneeds: {sum(1 for b in bookings if b['additionalneeds'])}"
+    )
 
 
 if __name__ == "__main__":

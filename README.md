@@ -1,4 +1,4 @@
-# QA Portfolio — Middle Level
+# QA Portfolio
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?logo=pytest&logoColor=white)
@@ -12,7 +12,7 @@
 
 > Практические примеры моей работы как QA Engineer: тест-дизайн и документация,
 > баг-репорты, API-тестирование, SQL, автоматизация UI, анализ логов и нагрузочное тестирование.
-> Уровень — **Middle**: не только «проверил вручную», но и спроектировал, автоматизировал и проанализировал.
+> Спроектировал, автоматизировал и проанализировал — не только «проверил вручную».
 
 ---
 
@@ -282,11 +282,39 @@ python generate_dashboard.py
 
 ---
 
+## 🗂 Как читать ревьюеру
+
+| Вопрос | Где смотреть |
+| :--- | :--- |
+| Тест-кейсы и покрытие | `01_Test_Documentation/Test_Cases.md`, `01_Test_Documentation/Checklist.md` |
+| Баги и приоритеты | `02_Bug_Reports/Bug_Reports.md` |
+| API-тесты | `03_API_Testing/Demo_API.postman_collection.json`, `03_API_Testing/API_Test_Cases.md` |
+| SQL и аномалии данных | `04_SQL/Queries.sql`, `04_SQL/artifacts/query-results.log` |
+| UI-автотесты | `05_Automation/tests/`, `05_Automation/artifacts/pytest-run.log` |
+| Логи и инцидент | `06_Logs_Analysis/Log_Analysis_Report.md` |
+| Нагрузка | `07_Performance_Testing/locustfile.py`, `07_Performance_Testing/artifacts/` |
+| BDD | `08_BDD_Features/*.feature` |
+| Доступность | `11_Accessibility/axe_check.py`, `11_Accessibility/artifacts/axe-results.json` |
+| Мобильные | `12_Mobile_Testing/test_mobile.py`, `12_Mobile_Testing/artifacts/mobile-run.log` |
+| Дашборд и метрики | `Reports/dashboard.html`, `Reports/Test_Summary_Report.md` |
+| Вердикт релиза | `Reports/Test_Summary_Report.md` (Go с условиями) |
+| Скриншоты-доказательства | `13_Evidence/artifacts/` |
+
+Реальные логи первых и итоговых прогонов оставлены намеренно — по ним видно отладку, а не только идеальный результат.
+Учётные данные не хранятся в репозитории (см. `.env.example` и раздел «Безопасность»).
+
 ## 📝 Примечание
 
 Все данные в репозитории обезличены или взяты из открытых источников:
 демо-приложение [Sauce Demo](https://www.saucedemo.com), публичный API
 [Restful-Booker](https://restful-booker.herokuapp.com), синтетические логи и тестовая БД.
 Реальные коммерческие данные и учётные записи не используются.
+
+## 🔐 Безопасность
+
+Реальные учётные данные не хранятся в репозитории. Пароль Sauce Demo и логины
+вынесены в переменные окружения со значениями по умолчанию (`05_Automation/config.py`,
+`11_Accessibility/axe_check.py`). Пример заполнения — в `.env.example`; файл `.env`
+добавлен в `.gitignore` и не коммитится.
 
 **Лицензия:** [MIT](./LICENSE), 2026.
