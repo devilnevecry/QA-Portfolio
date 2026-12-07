@@ -8,6 +8,7 @@
 | `Mobile_Checklist.md` | Чек-лист: вёрстка, тач, сценарии, сеть, локаль |
 | `Mobile_Test_Plan.md` | Стратегия эмуляция vs реальные устройства, матрица, метрики |
 | `Appium_Capabilities.md` | Готовые capabilities для реальных iOS/Android |
+| `MOBILE_TESTING_GUIDE.md` | Подробное руководство: Android Studio, Xcode, TestFlight, как вернуться к мобильным тестам через месяц |
 | `conftest.py` | Фикстуры мобильного контекста Playwright (`is_mobile=True`, `has_touch=True`) |
 | `test_mobile.py` | 8 параметризованных тестов × 4 профиля |
 | `artifacts/mobile-test-data.json` | 5 профилей, 5 сетей, 4 локали, 12 телефонов, 8 индексов |

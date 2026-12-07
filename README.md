@@ -1,4 +1,4 @@
-# QA Portfolio — Middle Level
+# QA Portfolio
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?logo=pytest&logoColor=white)
@@ -12,7 +12,7 @@
 
 > Практические примеры моей работы как QA Engineer: тест-дизайн и документация,
 > баг-репорты, API-тестирование, SQL, автоматизация UI, анализ логов и нагрузочное тестирование.
-> Уровень — **Middle**: не только «проверил вручную», но и спроектировал, автоматизировал и проанализировал.
+> Спроектировал, автоматизировал и проанализировал — не только «проверил вручную».
 
 ---
 
