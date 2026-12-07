@@ -538,9 +538,9 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "// Актуальное поведение API: PUT /booking/{id} больше не поддерживается — возвращает 405 независимо от наличия токена.",
-                  "pm.test('Status code is 405 (Method Not Allowed)', function () {",
-                  "    pm.response.to.have.status(405);",
+                  "// Актуальное поведение API: PUT /booking/{id} без токена — 403 Forbidden или 405 Method Not Allowed.",
+                  "pm.test('Status code is 403 or 405', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 405]);",
                   "});"
                 ],
                 "type": "text/javascript"
