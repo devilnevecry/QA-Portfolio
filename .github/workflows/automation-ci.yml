@@ -1,6 +1,8 @@
 name: QA Checks
 
 on:
+  schedule:
+    - cron: '0 6 * * 1'  # weekly freshness rerun (Mondays 06:00 UTC)
   push:
     paths:
       - '03_API_Testing/**'

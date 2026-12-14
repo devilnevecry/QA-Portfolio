@@ -48,6 +48,35 @@
 
 ---
 
+## 🔁 Тестовый процесс (pipeline)
+
+```mermaid
+flowchart TD
+    G["Цели и риски<br/>Test Plan · 01"] --> D["Тест-дизайн<br/>чек-лист, кейсы, BVA/pairwise · 01"]
+    D --> M["Ручные проверки и баги<br/>02 · exploratory 09"]
+    D --> A["Автоматизация по слоям"]
+    A --> API["API: Newman · 03"]
+    A --> SQL["Данные: SQL-проверки · 04"]
+    A --> UI["UI: Playwright + POM · 05"]
+    A --> LOG["Логи: Kibana/KQL · 06"]
+    A --> PERF["Нагрузка: Locust · 07"]
+    A --> BDD["BDD: Gherkin · 08"]
+    A --> DATA["Тест-данные: генератор · 10"]
+    A --> A11Y["Доступность: axe · 11"]
+    A --> MOB["Мобильные: эмуляция · 12"]
+    M --> R["Отчётность<br/>Test Summary · Defect Analysis · Traceability · Reports/"]
+    API --> R
+    SQL --> R
+    UI --> R
+    LOG --> R
+    PERF --> R
+    MOB --> R
+    R --> PG["GitHub Pages (план)<br/>dashboard.html + evidence"]
+    CI["GitHub Actions · 5 джобов<br/>push/PR по путям + weekly schedule пн 06:00 UTC"] -.-> A
+    CI -.-> R
+    EV["Evidence: first-run и финальные логи,<br/>скриншоты 1920×1080 / 390×844 · 13"] -.-> R
+```
+
 ## 📂 Структура репозитория
 
 ```text
@@ -255,6 +284,37 @@ python generate_dashboard.py
 ```
 
 ---
+
+## 🖼 Визуальные доказательства
+
+Реальные скриншоты прогонов лежат в [13_Evidence](./13_Evidence/artifacts) вместе
+с манифестом захвата (`capture-manifest.json`). Избранное:
+
+| Каталог (desktop 1920×1080) | Чекаут после удаления товара (desktop) |
+|---|---|
+| ![Sauce Demo — каталог](13_Evidence/artifacts/03_catalog_1920x1080.png) | ![Sauce Demo — чекаут](13_Evidence/artifacts/05_checkout_after_remove_1920x1080.png) |
+
+| Каталог (mobile 390×844) | Цель нажатия ниже гайдлайна WCAG (mobile) |
+|---|---|
+| <img src="13_Evidence/artifacts/08_mobile_catalog_390x844.png" width="300" alt="Sauce Demo — мобильный каталог"> | <img src="13_Evidence/artifacts/09_bug010_touch_target_390x844.png" width="300" alt="BUG-010 — маленькая цель нажатия"> |
+
+Остальные кадры (login, валидация, корзина, завершение заказа, BUG-006) — в каталоге
+[13_Evidence/artifacts](./13_Evidence/artifacts), назначение каждого файла описано в его README.
+
+## 🚀 Публикация и расписание CI
+
+- **GitHub Pages (план, пока не включено):** публиковать статику из `Reports/`
+  (`dashboard.html` + `dashboard-data.json`) и галерею `13_Evidence/artifacts`
+  отдельным Pages-workflow (артефакт только из этих каталогов, без секретов и исходников
+  тестов). После включения ссылка на живой дашборд появится здесь.
+- **Расписание CI:** `automation-ci.yml` запускается по push/PR затронутых путей
+  и еженедельно по расписанию (понедельник 06:00 UTC, `schedule.cron`),
+  чтобы бейджи и артефакты не протухали без изменений в коде.
+- **Dependabot-ветки:** на момент документации открыто 9 веток мажорных апдейтов
+  (GitHub Actions `checkout-7`, `setup-node-7`, `setup-python-7`, `upload-artifact-7`,
+  `cache-6` и pip-линейки `mypy`/`playwright`/`pytest`/`ruff`) плюс служебная
+  `agent/account1/portfolio-improvements`. Они не смержены намеренно: мажорные
+  бампы требуют отдельного прогона соответствующего workflow перед мержем.
 
 ## 💡 Лайфхаки и советы (чтобы не наступить на те же грабли)
 
