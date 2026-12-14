@@ -228,4 +228,12 @@ __marimo__/
 !07_Performance_Testing/artifacts/*.log
 !12_Mobile_Testing/artifacts/*.log
 
+# QA Portfolio: локальные инструменты и CI-артефакты (evidence-логи выше остаются трекаемыми намеренно)
+node_modules/
+.nyc_output/
+05_Automation/test-results/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
 .kilo/
